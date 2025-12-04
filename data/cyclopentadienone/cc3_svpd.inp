@@ -1,0 +1,53 @@
+- system
+   charge: 0
+
+- memory
+   available: 24
+
+- do
+   restart
+   excited state
+   response
+
+- method
+   hf
+   cc3
+
+- cc response
+   eom
+   dipole length
+   transition moments
+
+- solver scf
+   residual threshold: 1.0d-8
+
+- solver cholesky
+   threshold: 1.0d-6
+
+- solver cc gs
+   residual threshold: 1.0d-7
+
+- solver cc multipliers
+   threshold: 1.0d-7
+
+- solver cc es
+   residual threshold: 1.0d-5
+   singlet states: 5
+   algorithm: diis
+
+- solver cc response
+  storage: memory
+  threshold: 1.0d-3
+
+- geometry
+basis: def2-svpd
+C  0.00000000 0.00000000 0.76853847
+C  0.00000000 1.19974228 -0.13448052
+C  0.00000000 -1.19974228 -0.13448052
+C  0.00000000 0.74909045 -1.39624774
+C  0.00000000 -0.74909045 -1.39624774
+O  0.00000000 0.00000000 1.98144426
+H  0.00000000 2.21416606 0.22305391
+H  0.00000000 -2.21416606 0.22305391
+H  0.00000000 1.34284439 -2.29584182
+H  0.00000000 -1.34284439 -2.29584182

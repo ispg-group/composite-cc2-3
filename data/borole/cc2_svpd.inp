@@ -1,0 +1,52 @@
+- system
+   charge: 0
+
+- memory
+   available: 24
+
+- do
+   restart
+   response
+
+- method
+   hf
+   cc2
+
+- cc response
+   eom
+   dipole length
+   transition moments
+
+- solver scf
+   residual threshold: 1.0d-8
+
+- solver cholesky
+   threshold: 1.0d-6
+
+- solver cc gs
+   residual threshold: 1.0d-7
+
+- solver cc multipliers
+   threshold: 1.0d-7
+
+- solver cc es
+   residual threshold: 1.0d-5
+   singlet states: 5
+   algorithm: davidson
+
+- solver cc response
+  storage: memory
+  threshold: 1.0d-3
+
+- geometry
+basis: def2-SVPD
+B  0.00000000 0.00000000 1.29643833
+C  0.00000000 1.24881034 0.33106016
+C  0.00000000 -1.24881034 0.33106016
+C  0.00000000 0.75421824 -0.92148754
+C  0.00000000 -0.75421824 -0.92148754
+H  0.00000000 0.00000000 2.48314441
+H  0.00000000 2.30579835 0.54506672
+H  0.00000000 -2.30579835 0.54506672
+H  0.00000000 1.32834874 -1.83755461
+H  0.00000000 -1.32834874 -1.83755461
