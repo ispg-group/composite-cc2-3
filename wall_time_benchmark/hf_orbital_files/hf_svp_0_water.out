@@ -1,0 +1,199 @@
+
+
+
+                     eT 2.0 - an electronic structure program
+
+  ------------------------------------------------------------------------
+   Author list in alphabetical order:
+  ------------------------------------------------------------------------
+   J. H. Andersen, S. Angelico, A. Balbi, A. Barlini, A. Bianchi, C. 
+   Cappelli, M. Castagnola, S. Coriani, S. D. Folkestad, Y. El Moutaoukal, 
+   T. Giovannini, L. Goletto, T. S. Haugland, A. Hutcheson, I-M. Høyvik, 
+   E. F. Kjønstad, H. Koch, M. T. Lexander, G. Marrazzini, T. Moitra, 
+   R. H. Myhre, Y. Os, A. C. Paul, R. Paul, J. Pedersen, M. Rinaldi, 
+   R. R. Riso, S. Roet, E. Ronca, F. Rossi, B. S. Sannes, M. Scavino, 
+   A. K. Schnack-Petersen, A. S. Skeidsvoll, J. H. M. Trabski, Å. H. 
+   Tveten
+  ------------------------------------------------------------------------
+   J. Chem. Phys. 152, 184103 (2020); https://doi.org/10.1063/5.0004713
+
+
+   This is eT 2.0.0 A (development)
+  -------------------------------------------------------------
+  Configuration date:  2024-12-06 14:39:46 UTC +00:00
+  Fortran compiler:    GNU 11.4.0
+  C compiler:          GNU 11.4.0
+  C++ compiler:        GNU 11.4.0
+  LAPACK type:         MKL
+  BLAS type:           MKL
+  OEI type:            libcint
+  ERI type:            libcint
+  64-bit integers:     ON
+  OpenMP:              ON
+  PCM:                 OFF
+  Forced batching:     OFF
+  Runtime checks:      OFF
+  Initializing to NAN: OFF
+  -------------------------------------------------------------
+
+  Calculation start:2026-01-29 11:34:20 UTC +00:00
+
+  Running on 16 OMP threads
+
+
+  :: Input file
+  =============
+
+     Note: geometry section is excluded from this print.
+
+     - system
+       charge: 0
+
+     - memory
+       available: 50
+
+     - do
+       ground state
+
+     - method
+       hf
+
+     - solver scf
+       residual threshold: 1.0d-10
+       write molden
+       write orbitals
+
+  Memory available for calculation: 50.000000 GB
+
+
+  :: RHF wavefunction
+  ===================
+
+     ================================================================================
+                                    Geometry (angstrom)
+     ================================================================================
+     Atom           X                  Y                  Z         #internal  #input
+     ================================================================================
+     Basis: def2-svp
+     C       -0.590800040000    -0.361686040000     0.000000000000          1       1
+     C        0.638440660000     0.442998220000     0.000000000000          2       2
+     C        1.835350190000    -0.152787350000     0.000000000000          3       3
+     O       -1.712768220000     0.101534270000     0.000000000000          4       4
+     H       -0.426590000000    -1.453899720000     0.000000000000          5       5
+     H        0.522296710000     1.516692780000     0.000000000000          6       6
+     H        2.756646320000     0.409813510000     0.000000000000          7       7
+     H        1.910072630000    -1.232986370000     0.000000000000          8       8
+     ================================================================================
+
+     ================================================================================
+                                    Geometry (a.u.)
+     ================================================================================
+     Atom           X                  Y                  Z         #internal  #input
+     ================================================================================
+     Basis: def2-svp
+     C       -1.116450269982    -0.683487558678     0.000000000000          1       1
+     C        1.206477994187     0.837145309470     0.000000000000          2       2
+     C        3.468309201768    -0.288726246798     0.000000000000          3       3
+     O       -3.236662850659     0.191871962558     0.000000000000          4       4
+     H       -0.806138267478    -2.747472283382     0.000000000000          5       5
+     H        0.986997737661     2.866133969305     0.000000000000          6       6
+     H        5.209306567090     0.774435296047     0.000000000000          7       7
+     H        3.609514148728    -2.330006554622     0.000000000000          8       8
+     ================================================================================
+
+  - Cholesky decomposition of AO overlap to get linearly independent AOs:
+
+     Linear dependence threshold:             0.10E-05
+     Number of atomic orbitals:               76
+     Number of orthonormal atomic orbitals:   76
+
+  - Molecular orbital details:
+
+     Number of occupied orbitals:        15
+     Number of virtual orbitals:         61
+     Number of molecular orbitals:       76
+
+
+  Generating initial SAD density
+  ==============================
+
+
+  Determining reference state
+  ===========================
+
+  - Setting initial AO density to sad
+
+     Energy of initial guess:              -191.758212421402
+     Number of electrons in guess:           30.000000000000
+
+  - Screening and integral thresholds:
+
+     Coulomb screening threshold:      0.1000E-15
+     Exchange screening threshold:     0.1000E-13
+     Cumulative Fock threshold:        0.1000E+01
+     ERI precision:                    0.1000E-15
+     One-electron integral precision:  0.1000E-20
+
+  Self-consistent field solver
+  ----------------------------
+
+  A Self-consistent field solver that solves an eigenvalue equations: 
+  F(C) C = C e.
+
+  - SCF solver settings:
+
+     Maximum iterations:                   100
+     Acceleration type:                   diis
+
+  - Convergence thresholds:
+     Residual threshold:            0.1000E-09
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (solver scf_errors): memory
+     Storage (solver scf_parameters): memory
+
+  Iteration       Energy (a.u.)      Max(grad.)    Delta E (a.u.)
+  ---------------------------------------------------------------
+     1          -190.518576128087     0.8343E-01     0.1905E+03
+     2          -190.576657215274     0.7561E-01     0.5808E-01
+     3          -190.614876149523     0.1103E-01     0.3822E-01
+     4          -190.616727705040     0.2740E-02     0.1852E-02
+     5          -190.616903768602     0.1229E-02     0.1761E-03
+     6          -190.616955219379     0.6098E-03     0.5145E-04
+     7          -190.616964896991     0.1664E-03     0.9678E-05
+     8          -190.616965730026     0.4204E-04     0.8330E-06
+     9          -190.616965786556     0.8781E-05     0.5653E-07
+    10          -190.616965789949     0.2324E-05     0.3393E-08
+    11          -190.616965790148     0.6071E-06     0.1986E-09
+    12          -190.616965790163     0.2379E-06     0.1512E-10
+    13          -190.616965790165     0.7736E-07     0.1876E-11
+    14          -190.616965790165     0.2944E-07     0.3411E-12
+    15          -190.616965790165     0.7616E-08     0.1705E-12
+    16          -190.616965790165     0.2193E-08     0.1990E-12
+    17          -190.616965790165     0.4791E-09     0.0000E+00
+    18          -190.616965790165     0.1341E-09     0.2842E-13
+    19          -190.616965790165     0.3980E-10     0.1705E-12
+  ---------------------------------------------------------------
+  Convergence criterion met in 19 iterations!
+
+  - Summary of RHF wavefunction energetics (a.u.):
+
+     HOMO-LUMO gap:                    0.482874248022
+     Nuclear repulsion energy:       103.188692518205
+     Electronic energy:             -293.805658308370
+     Total energy:                  -190.616965790165
+
+  Peak memory usage during the execution of eT: 1.729072 MB
+
+  Total wall time in eT (s): 0.644
+  Total cpu time in eT (s):  7.924
+
+  Calculation end:2026-01-29 11:34:21 UTC +00:00
+
+  - Implementation references:
+
+     eT: https://doi.org/10.1063/5.0004713
+
+  eT terminated successfully!
