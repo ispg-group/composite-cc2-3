@@ -1,0 +1,43 @@
+- system
+   charge: 0
+
+- memory
+   available: 350
+
+- do
+   restart
+   excited state
+   response
+
+- method
+   cc3
+
+- cc response
+   eom
+   dipole length
+   transition moments
+
+- solver scf
+   residual threshold: 1.0d-7
+
+- solver cholesky
+   threshold: 1.0d-4
+
+- solver cc gs
+   residual threshold: 1.0d-5
+
+- solver cc multipliers
+   threshold: 1.0d-5
+
+- solver cc es
+   residual threshold: 1.0d-3
+   singlet states: 1
+   algorithm: non-linear davidson
+   olsen
+
+- solver cc response
+  storage: memory
+  threshold: 1.0d-3
+
+- geometry
+basis: def2-svp

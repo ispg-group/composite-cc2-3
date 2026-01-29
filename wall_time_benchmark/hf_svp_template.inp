@@ -1,0 +1,20 @@
+- system
+  charge: 0
+
+- memory
+  available: 50
+
+- do
+  ground state
+
+- method
+  hf
+
+- solver scf
+  residual threshold: 1.0d-10
+  write molden
+  write orbitals
+
+- geometry
+basis: def2-svp
+
