@@ -5,11 +5,12 @@
    available: 350
 
 - do
+   restart
+   excited state
    response
 
 - method
-   hf
-   cc2
+   cc3
 
 - cc response
    eom
@@ -32,15 +33,11 @@
    residual threshold: 1.0d-3
    singlet states: 1
    algorithm: non-linear davidson
-   state guesses: {i=, a=}
+   olsen
 
 - solver cc response
   storage: memory
   threshold: 1.0d-3
 
--visualization
-  file format: cube
-  plot ntos
-
 - geometry
-basis: aug-cc-pVDZ
+basis: def2-svp
