@@ -11,7 +11,7 @@
   hf
 
 - solver scf
-  residual threshold: 1.0d-7
+  residual threshold: 1.0d-10
   write molden
   write orbitals
 
