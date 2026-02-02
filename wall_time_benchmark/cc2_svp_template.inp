@@ -5,6 +5,7 @@
    available: 350
 
 - do
+  restart
   response
 
 - method
@@ -17,7 +18,6 @@
    transition moments
 
 - solver scf
-   restart
    residual threshold: 1.0d-7
 
 - solver cholesky
