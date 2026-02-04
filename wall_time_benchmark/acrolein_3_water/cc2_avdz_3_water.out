@@ -1,0 +1,735 @@
+
+
+
+                     eT 2.2 - an electronic structure program
+
+  ------------------------------------------------------------------------
+   Author list in alphabetical order:
+  ------------------------------------------------------------------------
+   R. Alessandro, J. H. Andersen, S. Angelico, A. Balbi, A. Barlini, 
+   A. Bianchi, C. Cappelli, M. Castagnola, S. Coriani, S. D. Folkestad, 
+   Y. El Moutaoukal, T. Giovannini, L. Goletto, E. D. Hansen, T. S. 
+   Haugland, D. Hollas, A. Hutcheson, I-M. Høyvik, E. F. Kjønstad, 
+   H. Koch, M. T. Lexander, D. Lipovec, G. Marrazzini, T. Moitra, R. 
+   H. Myhre, Y. Os, A. C. Paul, R. Paul, J. Pedersen, M. Rinaldi, R. 
+   R. Riso, S. Roet, E. Ronca, F. Rossi, B. S. Sannes, M. Scavino, A. 
+   K. Schnack-Petersen, A. S. Skeidsvoll, L. Stoll, G. Thiam, J. H. 
+   M. Trabski, Å. H. Tveten
+  ------------------------------------------------------------------------
+   J. Chem. Phys. 152, 184103 (2020); https://doi.org/10.1063/5.0004713
+
+
+   This is eT 2.2.0 C (development)
+  -------------------------------------------------------------
+  Configuration date:  2026-02-02 14:55:14 UTC +00:00
+  Git branch:          development
+  Git hash:            f178fdeae9bc1bb099252c52b49749a895ca222b
+  Fortran compiler:    GNU 11.4.0
+  C compiler:          GNU 11.4.0
+  C++ compiler:        GNU 11.4.0
+  LAPACK type:         MKL
+  BLAS type:           MKL
+  OEI type:            libcint
+  ERI type:            libcint
+  64-bit integers:     ON
+  OpenMP:              ON
+  PCM:                 OFF
+  Forced batching:     OFF
+  Runtime checks:      OFF
+  Initializing to NAN: OFF
+  -------------------------------------------------------------
+
+  Calculation start: 2026-02-02 16:09:17 UTC +00:00
+
+  Running on 8 OMP threads
+
+
+  :: Input file
+  =============
+
+     Note: geometry section is excluded from this print.
+
+     - system
+        charge: 0
+
+     - memory
+        available: 350
+
+     - do
+       response
+
+     - method
+        hf
+        cc2
+
+     - cc response
+        eom
+        dipole length
+        transition moments
+
+     - solver scf
+        restart
+        residual threshold: 1.0d-7
+
+     - solver cholesky
+        threshold: 1.0d-4
+
+     - solver cc gs
+        residual threshold: 1.0d-5
+
+     - solver cc multipliers
+        threshold: 1.0d-5
+
+     - solver cc es
+        residual threshold: 1.0d-3
+        singlet states: 1
+        algorithm: non-linear davidson
+        state guesses: {i=29, a=3}
+
+     - solver cc response
+       storage: memory
+       threshold: 1.0d-3
+
+     -visualization
+       file format: cube
+       plot ntos
+
+
+  Memory available for calculation: 350.000000 GB
+
+
+  :: RHF wavefunction
+  ===================
+
+     ================================================================================
+                                    Geometry (angstrom)
+     ================================================================================
+     Atom           X                  Y                  Z         #internal  #input
+     ================================================================================
+     Basis: aug-cc-pvdz
+     O       -4.820000000000    -1.562000000000     1.247000000000          1       1
+     H       -5.169000000000    -0.780000000000     0.821000000000          2       2
+     H       -4.980000000000    -1.418000000000     2.180000000000          3       3
+     O        2.511000000000    -0.418000000000     2.291000000000          4       4
+     H        2.064000000000    -0.125000000000     1.497000000000          5       5
+     H        2.458000000000    -1.373000000000     2.257000000000          6       6
+     O        3.121000000000     2.296000000000    -0.951000000000          7       7
+     H        2.612000000000     1.571000000000    -0.589000000000          8       8
+     H        3.617000000000     1.905000000000    -1.670000000000          9       9
+     O        1.687000000000    -0.151000000000    -0.279000000000         10      10
+     C        0.550000000000     0.291000000000    -0.296000000000         11      11
+     C       -0.594000000000    -0.356000000000     0.345000000000         12      12
+     C       -1.806000000000     0.198000000000     0.277000000000         13      13
+     H        0.326000000000     1.242000000000    -0.819000000000         14      14
+     H       -0.411000000000    -1.291000000000     0.868000000000         15      15
+     H       -1.963000000000     1.132000000000    -0.251000000000         16      16
+     H       -2.672000000000    -0.257000000000     0.742000000000         17      17
+     ================================================================================
+
+     ================================================================================
+                                    Geometry (a.u.)
+     ================================================================================
+     Atom           X                  Y                  Z         #internal  #input
+     ================================================================================
+     Basis: aug-cc-pvdz
+     O       -9.108479920404    -2.951752206571     2.356488477333          1       1
+     H       -9.767994337877    -1.473986377161     1.551465148268          2       2
+     H       -9.410836100334    -2.679631644633     4.119602951552          3       3
+     O        4.745102298783    -0.789905520068     4.329362551379          4       4
+     H        3.900394721102    -0.236215765571     2.828920008474          5       5
+     H        4.644946814181    -2.594593969028     4.265111863143          6       6
+     O        5.897835234768     4.338811182001    -1.797129544461          7       7
+     H        4.935964637364     2.968759741692    -1.113048687369          8       8
+     H        6.835139392552     3.599928267296    -3.155842628024          9       9
+     O        3.187967972141    -0.285348644809    -0.527233588754         10      10
+     C        1.039349368511     0.549910302248    -0.559358932871         11      11
+     C       -1.122497317992    -0.672742500345     0.651955512975         12      12
+     C       -3.412845380965     0.374165772664     0.523454136505         13      13
+     H        0.616050716608     2.347039846710    -1.547685696019         14      14
+     H       -0.776677437196    -2.439636426813     1.640282276122         15      15
+     H       -3.709532382521     2.139169973008    -0.474321257266         16      16
+     H       -5.049348204838    -0.485659614013     1.402176784427         17      17
+     ================================================================================
+
+  - Cholesky decomposition of AO overlap to get linearly independent AOs:
+
+     Linear dependence threshold:             0.10E-05
+     Number of atomic orbitals:               251
+     Number of orthonormal atomic orbitals:   251
+
+  - Molecular orbital details:
+
+     Number of occupied orbitals:        30
+     Number of virtual orbitals:        221
+     Number of molecular orbitals:      251
+
+
+  Determining reference state
+  ===========================
+
+  - Requested restart. Reading orbitals from file
+
+  - Screening and integral thresholds:
+
+     Coulomb screening threshold:      0.1000E-12
+     Exchange screening threshold:     0.1000E-10
+     Cumulative Fock threshold:        0.1000E+01
+     ERI precision:                    0.1000E-12
+     One-electron integral precision:  0.1000E-17
+
+  Self-consistent field solver
+  ----------------------------
+
+  A Self-consistent field solver that solves an eigenvalue equations: 
+  F(C) C = C e.
+
+  - SCF solver settings:
+
+     Maximum iterations:                   100
+     Acceleration type:                   diis
+
+  - Convergence thresholds:
+     Residual threshold:            0.1000E-06
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (solver scf_errors): memory
+     Storage (solver scf_parameters): memory
+
+  Iteration       Energy (a.u.)      Max(grad.)    Delta E (a.u.)
+  ---------------------------------------------------------------
+     1          -418.915020412690     0.5467E-09     0.4189E+03
+  ---------------------------------------------------------------
+  Convergence criterion met in 1 iterations!
+
+  - Summary of RHF wavefunction energetics (a.u.):
+
+     HOMO-LUMO gap:                    0.438794175076
+     Nuclear repulsion energy:       277.542489253745
+     Electronic energy:             -696.457509666435
+     Total energy:                  -418.915020412690
+
+
+  :: CC2 wavefunction
+  ===================
+
+   - Number of orbitals:
+
+     Occupied orbitals:    30
+     Virtual orbitals:     221
+     Molecular orbitals:   251
+     Atomic orbitals:      251
+
+   - Number of ground state amplitudes:
+
+     Single excitation amplitudes:  6630
+     Double excitation amplitudes:  21981765
+
+
+  Cholesky-decomposing electron repulsion integrals
+  =================================================
+
+  Cholesky decomposition of electronic repulsion integrals solver
+  ---------------------------------------------------------------
+
+  Performs a Cholesky decomposition of the two-electron electronic repulsion 
+  integrals in the atomic orbital basis,
+
+  (ab|cd) = sum_J L_ab^J L_cd^J.
+
+  Once the Cholesky basis has been determined, the vectors L^J are constructed 
+  and stored to disk. These may either be used directly, or be transformed 
+  to the MO basis for use in post-HF calculations. For more information, 
+  see S. D. Folkestad, E. F. Kjønstad and H. Koch, JCP, 150(19), (2019)
+
+  - Cholesky decomposition settings:
+
+     Target threshold is:   0.10E-03
+     Span factor:           0.10E-01
+     Max qual:                  1000
+
+  - Cholesky decomposition ao details:
+
+     Total number of AOs:                   251
+     Total number of shell pairs:          6441
+     Total number of AO pairs:            31626
+
+     Significant shell pairs:              3435
+     Significant AO pairs:                16790
+
+     Construct shell pairs:                5571
+     Construct AO pairs:                  26984
+
+  Iter.  #Sign. ao pairs / shell pairs   Max diagonal    #Qualified    #Cholesky    Cholesky array size
+  -------------------------------------------------------------------------------------------------------
+     1             13673 /    2592       0.47383E+01        1000            163           2228699
+     2              4181 /     574       0.50416E-01        1000            651           2721831
+     3               167 /      11       0.80538E-02        1000            977            163159
+     4                 0 /       0       0.16562E-03          40            997                 0
+  -------------------------------------------------------------------------------------------------------
+
+  - Summary of Cholesky decomposition of electronic repulsion integrals:
+
+     Final number of Cholesky vectors: 997
+
+  - Settings for integral handling:
+
+     Cholesky vectors in memory: True
+     ERI matrix in memory:       False
+
+  - Finished decomposing the ERIs.
+
+  Total wall time (s): 1.949
+  Total cpu time (s):  11.516
+
+
+  Determining CC cluster amplitudes
+  =================================
+
+   - DIIS coupled cluster ground state solver
+  ----------------------------------------------
+
+  A DIIS CC ground state amplitude equations solver. It uses an extrapolation 
+  of previous quasi-Newton perturbation theory estimates of the next amplitudes. 
+  See Helgaker et al., Molecular Electronic Structure Theory, Chapter 
+  13.
+
+  - CC ground state solver settings:
+
+  - Convergence thresholds:
+     Residual threshold:            0.1000E-04
+     Max number of iterations:      100
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (cc_gs_diis_errors): file
+     Storage (cc_gs_diis_parameters): file
+
+  Iteration    Energy (a.u.)        |omega|       Delta E (a.u.)
+  ---------------------------------------------------------------
+    1          -420.200120583510     0.9996E-01     0.4202E+03
+    2          -420.212565849246     0.2787E-01     0.1245E-01
+    3          -420.217033276382     0.3868E-02     0.4467E-02
+    4          -420.217514404320     0.9853E-03     0.4811E-03
+    5          -420.217479074090     0.1713E-03     0.3533E-04
+    6          -420.217483476369     0.4067E-04     0.4402E-05
+    7          -420.217482634293     0.1522E-04     0.8421E-06
+    8          -420.217482580849     0.6438E-05     0.5344E-07
+  ---------------------------------------------------------------
+  Convergence criterion met in 8 iterations!
+
+  - Ground state summary:
+
+     Final ground state energy (a.u.):  -420.217482580849
+
+     Correlation energy (a.u.):           -1.302462168159
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         t(a,i)
+     -----------------------------------
+        4     22       -0.028834958074
+        4     25       -0.019409752714
+        4     30        0.016242595739
+        3     22        0.015171366539
+       12     22        0.013315036201
+        3     25        0.012629239009
+       20     25       -0.012510833281
+        6     22       -0.012066032914
+        6     25       -0.011413561061
+       34     28        0.010492252283
+     ------------------------------------
+
+  - Finished solving the CC2 ground state equations
+
+  Total wall time (s): 8.244
+  Total cpu time (s):  57.989
+
+
+  Determining CC multipliers
+  ==========================
+
+   - DIIS coupled cluster multipliers solver
+  ---------------------------------------------
+
+  A DIIS CC multiplier equations solver. It combines a quasi-Newton perturbation 
+  theory estimate of the next multipliers, using least square fitting 
+  to find an an optimal combination of previous estimates such that the 
+  update is minimized.
+
+  See Helgaker et al., Molecular Electronic Structure Theory, Chapter 
+  13, for the more details on this algorithm.
+
+  - DIIS CC multipliers solver settings:
+
+     Residual threshold:        0.10E-04
+     Max number of iterations:       100
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (cc_multipliers_diis_errors): file
+     Storage (cc_multipliers_diis_parameters): file
+
+  Iteration    Norm residual
+  ----------------------------
+    1          0.1061E+00
+    2          0.2339E-01
+    3          0.3461E-02
+    4          0.8830E-03
+    5          0.1400E-03
+    6          0.3128E-04
+    7          0.1290E-04
+    8          0.5350E-05
+  ----------------------------
+  Convergence criterion met in 8 iterations!
+
+  - Finished solving the cc2 multipliers equations
+
+  Total wall time (s): 11.245
+  Total cpu time (s):  78.458
+
+  - CC multipliers solver summary:
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         tbar(a,i)
+     -----------------------------------
+        4     22       -0.040385437616
+        4     25       -0.027998264055
+        3     22        0.020982456352
+       75     30        0.020066291295
+       20     25       -0.019365451634
+       17     29       -0.019306527564
+       12     22        0.019242359173
+       32     26       -0.018508410825
+        3     25        0.018409013405
+       28     26        0.017677248270
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         tbar(ai,bj)
+     --------------------------------------------------
+        4     30       4     30       -0.083698974510
+        3     30       4     30        0.047256843264
+        4     22       4     22       -0.038577443731
+        4     30       6     30       -0.037667234128
+        3     30       3     30       -0.027752297514
+       25     30      25     30       -0.026800728906
+        4     30      25     30       -0.024535892251
+        4     22       4     25       -0.023545395796
+       90     15      90     15       -0.023248827758
+       68     20       4     30       -0.021678902118
+     --------------------------------------------------
+
+  - Calculating energy from Lagrangian expression
+    (gives a more accurate estimate of CC energy)
+
+     CC2 energy from Lagrangian  -420.217482634529
+
+
+  Determining CC excited state amplitudes
+  =======================================
+
+  Using manual starting guess from "state guesses" input
+
+  Non-linear Davidson eigenvalue equation solver
+  ----------------------------------------------
+
+  A non-linear Davidson solver that solves an eigenvalue equation: M(omega) 
+  x = omega x. The eigenvalue problem is solved in a reduced space for 
+  fixed energies, before the energies are updated and a new reduced space 
+  is built. See C. Hättig and F. Weigend, J. Chem. Phys. 113, 5154 (2000).
+
+  - Non-linear davidson solver settings
+
+     Number of singlet states:               1
+     Max number of iterations:             100
+
+  Iteration:     1
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.449605668628     0.4680E+00     0.4496E+00
+  ------------------------------------------------------
+
+     Starting on microiterations
+
+     Number of micro iterations: 6
+     Number of transformations:  5
+
+
+  Iteration:     2
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.149578932665     0.4200E-01     0.3000E+00
+  ------------------------------------------------------
+
+     Starting on microiterations
+
+     Number of micro iterations: 5
+     Number of transformations:  4
+
+
+  Iteration:     3
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.148115258116     0.3976E-02     0.1464E-02
+  ------------------------------------------------------
+
+     Starting on microiterations
+
+     Number of micro iterations: 5
+     Number of transformations:  4
+
+
+  Iteration:     4
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.148005037737     0.4164E-03     0.1102E-03
+  ------------------------------------------------------
+
+  - Resorting roots according to eigenvalue.
+  Convergence criterion met in 4 iterations!
+
+  - Summary for excited state calculation:
+
+     Spin symmetry: singlet
+
+  - Excitation vector amplitudes:
+
+     Electronic state nr. 1
+
+     Energy (Hartree):                  0.148005037737
+     Fraction singles (|R1|/|R|):       0.968330758521
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         R(a,i)
+     -----------------------------------
+        4     29       -0.680496793313
+        3     29        0.388952920682
+        6     29       -0.299097828165
+       12     29        0.203971385943
+        2     29       -0.171349681086
+        8     29        0.139623765486
+       20     29       -0.127637991644
+       25     29        0.117957559990
+        5     29        0.115732417495
+       10     29       -0.085366878382
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         R(ai,bj)
+     --------------------------------------------------
+        4     29       4     30        0.042531661853
+        4     22       4     29       -0.027785980295
+        3     29       4     30       -0.024724004226
+        4     29       3     30       -0.024709830126
+        4     29       6     30        0.020773940682
+        6     29       4     30        0.017833398814
+        3     22       4     29        0.015953146425
+        4     25       4     29       -0.015551459216
+        4     22       3     29        0.014935622659
+        3     29       3     30        0.014222441953
+     --------------------------------------------------
+
+  - CC2 excitation energies:
+
+                                      Excitation energy
+                          ------------------------------------------
+      State                (Hartree)             (eV)
+     ---------------------------------------------------------------
+        1                  0.148005037737        4.027422214759
+     ---------------------------------------------------------------
+     eV/Hartree (CODATA 2014): 27.21138602
+
+
+  Determining CC excited state amplitudes
+  =======================================
+
+  Using manual starting guess from "state guesses" input
+
+  Non-linear Davidson eigenvalue equation solver
+  ----------------------------------------------
+
+  A non-linear Davidson solver that solves an eigenvalue equation: M(omega) 
+  x = omega x. The eigenvalue problem is solved in a reduced space for 
+  fixed energies, before the energies are updated and a new reduced space 
+  is built. See C. Hättig and F. Weigend, J. Chem. Phys. 113, 5154 (2000).
+
+  - Non-linear davidson solver settings
+
+     Number of singlet states:               1
+     Max number of iterations:             100
+     Restarting left vector 1 from file r_001.
+
+  Iteration:     1
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.145137872185     0.7276E-01     0.1451E+00
+  ------------------------------------------------------
+
+     Starting on microiterations
+
+     Number of micro iterations: 3
+     Number of transformations:  2
+
+
+  Iteration:     2
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.147709981571     0.4178E-02     0.2572E-02
+  ------------------------------------------------------
+
+     Starting on microiterations
+
+     Number of micro iterations: 4
+     Number of transformations:  3
+
+
+  Iteration:     3
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.148023075714     0.4240E-03     0.3131E-03
+  ------------------------------------------------------
+
+  - Resorting roots according to eigenvalue.
+  Convergence criterion met in 3 iterations!
+
+  - Summary for excited state calculation:
+
+     Spin symmetry: singlet
+
+  - Excitation vector amplitudes:
+
+     Electronic state nr. 1
+
+     Energy (Hartree):                  0.148023075714
+     Fraction singles (|L1|/|L|):       0.924035973755
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         L(a,i)
+     -----------------------------------
+        4     29       -0.651139565723
+        3     29        0.372267035522
+        6     29       -0.285363775658
+       12     29        0.194019377704
+        2     29       -0.164310861981
+        8     29        0.132913925862
+       20     29       -0.119208712285
+       25     29        0.111817903061
+        5     29        0.110467833571
+       10     29       -0.082066220280
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         L(ai,bj)
+     --------------------------------------------------
+        4     29       4     30        0.039546702208
+        4     22       4     29       -0.026179484432
+        4     29       3     30       -0.023185025560
+        3     29       4     30       -0.022822217545
+        4     29       6     30        0.022446698853
+       25     29       4     30        0.020989208627
+       25     22       4     29        0.016843569113
+        3     22       4     29        0.015967705355
+       51     29       4     30       -0.014903437136
+       67     20       4     29       -0.014685644476
+     --------------------------------------------------
+
+  - CC2 excitation energies:
+
+                                      Excitation energy
+                          ------------------------------------------
+      State                (Hartree)             (eV)
+     ---------------------------------------------------------------
+        1                  0.148023075714        4.027913053122
+     ---------------------------------------------------------------
+     eV/Hartree (CODATA 2014): 27.21138602
+
+
+  Biorthonormalization of excited CC states
+  =========================================
+
+
+  Determining CC EOM transition moments
+  =====================================
+
+  :: EOM properties calculation
+
+  - Summary of EOM transition properties calculation:
+
+     States n = 0 and m = 1:
+     -------------------------
+     Calculation type:                               EOM
+     Excitation energy (n->m) [E_h]:      0.148005037737
+     Excitation energy (n->m) [eV]:       4.027422214759
+     Hartree-to-eV (CODATA 2014):           27.21138602
+
+                   Transition moments [a.u.]        Transition strength [a.u.]
+     --------------------------------------------------------------------------
+     Comp.      < m | r | n >     < n | r | m >    < m | r | n > < n | r | m >
+     --------------------------------------------------------------------------
+     X          -0.0043798510     -0.0083249446            0.0000364620
+     Y           0.0274757895      0.0526166877            0.0014456850
+     Z          -0.0016337718      0.0006525483           -0.0000010661
+     --------------------------------------------------------------------------
+     Oscillator strength (length gauge):     0.000146138293
+
+
+  Plotting orbitals and/or CC densities
+  =====================================
+
+  :: Visualization of orbitals and density
+
+     Grid information              x             y             z
+     ------------------------------------------------------------------
+     First (A):                   -7.17         -3.56         -3.67
+     Last (A):                     5.53          4.24          4.23
+     Number of grid points:       128            79             80
+     ------------------------------------------------------------------
+
+  - Placing the AOs evaluated on the grid in memory
+
+  - Constructing NTOs for state 1
+
+     Number of significant occupied orbitals: 1
+
+       Significant eigenvalues:
+         0.99745511E+00
+
+     Number of significant virtual orbitals: 1
+
+       Significant eigenvalues:
+         0.99745511E+00
+
+  - Plotting orbitals
+
+  - Plotting orbitals
+
+  Peak memory usage during the execution of eT: 3.665513 GB
+
+  Total wall time in eT (s): 86.265
+  Total cpu time in eT (s):  476.390
+
+  Calculation end: 2026-02-02 16:10:43 UTC +00:00
+
+  - Implementation references:
+
+     eT: https://doi.org/10.1063/5.0004713
+     Cholesky decomposition of ERIs: https://doi.org/10.1063/1.5083802
+
+  eT terminated successfully!
