@@ -1,0 +1,65 @@
+- system
+   charge: 0
+
+- memory
+   available: 350
+
+- do
+   restart
+   response
+
+- method
+   hf
+   ccsd
+
+- cc response
+   eom
+   dipole length
+   transition moments
+
+- solver scf
+   residual threshold: 1.0d-7
+
+- solver cholesky
+   threshold: 1.0d-4
+
+- solver cc gs
+   residual threshold: 1.0d-5
+
+- solver cc multipliers
+   threshold: 1.0d-5
+
+- solver cc es
+   residual threshold: 1.0d-3
+   singlet states: 1
+   algorithm: non-linear davidson
+
+- solver cc response
+  storage: memory
+  threshold: 1.0d-3
+
+- geometry
+basis: aug-cc-pVDZ
+ O         1.516000        2.285000        2.644000
+ H         0.595000        2.085000        2.809000
+ H         1.940000        1.429000        2.584000
+ O         3.121000        2.296000       -0.951000
+ H         2.612000        1.571000       -0.589000
+ H         3.617000        1.905000       -1.670000
+ O        -0.648000        4.257000        0.768000
+ H        -0.388000        4.927000        1.400000
+ H        -1.005000        3.548000        1.303000
+ O        -5.508000        2.078000       -1.650000
+ H        -5.686000        2.437000       -2.520000
+ H        -4.614000        1.743000       -1.707000
+ O        -2.931000        1.640000       -3.177000
+ H        -2.218000        2.238000       -3.400000
+ H        -3.090000        1.146000       -3.982000
+ O         1.687000       -0.151000       -0.279000
+ C         0.550000        0.291000       -0.296000
+ C        -0.594000       -0.356000        0.345000
+ C        -1.806000        0.198000        0.277000
+ H         0.326000        1.242000       -0.819000
+ H        -0.411000       -1.291000        0.868000
+ H        -1.963000        1.132000       -0.251000
+ H        -2.672000       -0.257000        0.742000
