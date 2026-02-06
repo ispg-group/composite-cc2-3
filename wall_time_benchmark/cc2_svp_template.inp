@@ -5,10 +5,11 @@
    available: 350
 
 - do
-  restart 
+  restart
   response
 
 - method
+   hf
    cc2
 
 - cc response
