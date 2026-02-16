@@ -5,8 +5,8 @@
    available: 350
 
 - do
-  restart
-  response
+   restart
+   response
 
 - method
    hf
@@ -44,4 +44,4 @@
   plot ntos
 
 - geometry
-basis: def2-svp
+basis: aug-cc-pVDZ
