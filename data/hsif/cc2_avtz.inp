@@ -2,7 +2,7 @@
    charge: 0
 
 - memory
-   available: 95
+   available: 24
 
 - do
    restart
@@ -31,25 +31,15 @@
 
 - solver cc es
    residual threshold: 1.0d-5
-   singlet states: 10
+   singlet states: 5
    algorithm: davidson
 
 - solver cc response
   storage: memory
   threshold: 1.0d-3
 
-- visualization
-  file format: cube
-  plot ntos
-
 - geometry
-basis: def2-SVPD
-C  -0.59080004 -0.36168604 0.00000000
-C  0.63844066 0.44299822 0.00000000
-C  1.83535019 -0.15278735 0.00000000
-O  -1.71276822 0.10153427 0.00000000
-H  -0.42659000 -1.45389972 0.00000000
-H  0.52229671 1.51669278 0.00000000
-H  2.75664632 0.40981351 0.00000000
-H  1.91007263 -1.23298637 0.00000000
-
+basis: aug-cc-pVTZ
+Si -0.03406913 0.00000000 0.88506520
+F  1.19059620 0.00000000 -0.17953980
+H  -1.15652706 0.00000000 -0.15212862
