@@ -1,0 +1,48 @@
+- system
+   charge: 0
+
+- memory
+   available: 24
+
+- do
+   restart
+   response
+
+- method
+   hf
+   cc2
+
+- cc response
+   eom
+   dipole length
+   transition moments
+
+- solver scf
+   residual threshold: 1.0d-8
+
+- solver cholesky
+   threshold: 1.0d-6
+
+- solver cc gs
+   residual threshold: 1.0d-7
+
+- solver cc multipliers
+   threshold: 1.0d-7
+
+- solver cc es
+   residual threshold: 1.0d-5
+   singlet states: 6
+   algorithm: davidson
+
+- solver cc response
+  storage: memory
+  threshold: 1.0d-3
+
+- visualization
+  plot ntos
+  file format: cube
+
+- geometry
+basis: def2-SVPD
+B  0.00000000 0.00000000 0.00000000
+F  0.00000000 0.00000000 1.26859404
