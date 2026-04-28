@@ -6,7 +6,7 @@ for method in ${METHOD[@]}; do
 
 	echo "WATER ENERGY(eV) OSCILLATOR WALL-TIME(s)" >> "${OUTFILE}"
 
-	for water in 0 1 2 3 4 5 6 7 8; do
+	for water in $(seq 0 8); do
 		DIR=acrolein_${water}_water
 		FILE=${method}_${water}_water.out
 		cd ${DIR}
