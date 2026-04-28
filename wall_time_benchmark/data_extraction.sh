@@ -4,7 +4,7 @@ METHOD=(cc2_avdz cc2_svp cc3_svp eom_ccsd)
 for method in ${METHOD[@]}; do
 	OUTFILE=all_${method}_data.out
 
-	echo "WATER" "ENERGY(eV)" "OSCILLATOR" "WALL-TIME(s)" >> "${OUTFILE}"
+	echo "WATER ENERGY(eV) OSCILLATOR WALL-TIME(s)" >> "${OUTFILE}"
 
 	for water in 0 1 2 3 4 5 6 7 8; do
 		DIR=acrolein_${water}_water
