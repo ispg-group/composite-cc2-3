@@ -1,0 +1,1369 @@
+
+
+
+                     eT 2.0 - an electronic structure program
+
+  ------------------------------------------------------------------------
+   Author list in alphabetical order:
+  ------------------------------------------------------------------------
+   J. H. Andersen, S. Angelico, A. Balbi, A. Barlini, A. Bianchi, C. 
+   Cappelli, M. Castagnola, S. Coriani, S. D. Folkestad, Y. El Moutaoukal, 
+   T. Giovannini, L. Goletto, T. S. Haugland, A. Hutcheson, I-M. Høyvik, 
+   E. F. Kjønstad, H. Koch, M. T. Lexander, G. Marrazzini, T. Moitra, 
+   R. H. Myhre, Y. Os, A. C. Paul, R. Paul, J. Pedersen, M. Rinaldi, 
+   R. R. Riso, S. Roet, E. Ronca, F. Rossi, B. S. Sannes, M. Scavino, 
+   A. K. Schnack-Petersen, A. S. Skeidsvoll, J. H. M. Trabski, Å. H. 
+   Tveten
+  ------------------------------------------------------------------------
+   J. Chem. Phys. 152, 184103 (2020); https://doi.org/10.1063/5.0004713
+
+
+   This is eT 2.0.0 A (development)
+  -------------------------------------------------------------
+  Configuration date:  2024-12-06 14:39:46 UTC +00:00
+  Fortran compiler:    GNU 11.4.0
+  C compiler:          GNU 11.4.0
+  C++ compiler:        GNU 11.4.0
+  LAPACK type:         MKL
+  BLAS type:           MKL
+  OEI type:            libcint
+  ERI type:            libcint
+  64-bit integers:     ON
+  OpenMP:              ON
+  PCM:                 OFF
+  Forced batching:     OFF
+  Runtime checks:      OFF
+  Initializing to NAN: OFF
+  -------------------------------------------------------------
+
+  Calculation start:2026-04-22 14:42:10 UTC +01:00
+
+  Running on 12 OMP threads
+
+
+  :: Input file
+  =============
+
+     Note: geometry section is excluded from this print.
+
+     - system
+        charge: 0
+
+     - memory
+        available: 100
+
+     - do
+        restart
+        response
+
+     - method
+        hf
+        cc3
+
+     - cc response
+        eom
+        dipole length
+        transition moments
+
+     - solver scf
+        residual threshold: 1.0d-8
+
+     - solver cholesky
+        threshold: 1.0d-6
+
+     - solver cc gs
+        residual threshold: 1.0d-7
+
+     - solver cc multipliers
+        threshold: 1.0d-7
+
+     - solver cc es
+        residual threshold: 1.0d-5
+        singlet states: 5
+        algorithm: diis
+
+     - solver cc response
+       storage: memory
+       threshold: 1.0d-3
+
+  Memory available for calculation: 100.000000 GB
+
+
+  :: RHF wavefunction
+  ===================
+
+     ================================================================================
+                                    Geometry (angstrom)
+     ================================================================================
+     Atom           X                  Y                  Z         #internal  #input
+     ================================================================================
+     Basis: aug-cc-pvtz
+     B        0.000000000000     0.000000000000     0.000000000000          1       1
+     F        0.000000000000     0.000000000000     1.268594040000          2       2
+     ================================================================================
+
+     ================================================================================
+                                    Geometry (a.u.)
+     ================================================================================
+     Atom           X                  Y                  Z         #internal  #input
+     ================================================================================
+     Basis: aug-cc-pvtz
+     B        0.000000000000     0.000000000000     0.000000000000          1       1
+     F        0.000000000000     0.000000000000     2.397295298856          2       2
+     ================================================================================
+
+  - Cholesky decomposition of AO overlap to get linearly independent AOs:
+
+     Linear dependence threshold:             0.10E-05
+     Number of atomic orbitals:               92
+     Number of orthonormal atomic orbitals:   92
+
+  - Molecular orbital details:
+
+     Number of occupied orbitals:         7
+     Number of virtual orbitals:         85
+     Number of molecular orbitals:       92
+
+
+  Determining reference state
+  ===========================
+
+  - Requested restart. Reading orbitals from file
+
+  - Screening and integral thresholds:
+
+     Coulomb screening threshold:      0.1000E-13
+     Exchange screening threshold:     0.1000E-11
+     Cumulative Fock threshold:        0.1000E+01
+     ERI precision:                    0.1000E-13
+     One-electron integral precision:  0.1000E-18
+
+  Self-consistent field solver
+  ----------------------------
+
+  A Self-consistent field solver that solves an eigenvalue equations: 
+  F(C) C = C e.
+
+  - SCF solver settings:
+
+     Maximum iterations:                   100
+     Acceleration type:                   diis
+
+  - Convergence thresholds:
+     Residual threshold:            0.1000E-07
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (solver scf_errors): memory
+     Storage (solver scf_parameters): memory
+
+  Iteration       Energy (a.u.)      Max(grad.)    Delta E (a.u.)
+  ---------------------------------------------------------------
+     1          -124.157005743111     0.2461E-08     0.1242E+03
+  ---------------------------------------------------------------
+  Convergence criterion met in 1 iterations!
+
+  - Summary of RHF wavefunction energetics (a.u.):
+
+     HOMO-LUMO gap:                    0.445947208083
+     Nuclear repulsion energy:        18.771154317736
+     Electronic energy:             -142.928160060847
+     Total energy:                  -124.157005743111
+
+
+  :: CC3 wavefunction
+  ===================
+
+   - Number of orbitals:
+
+     Occupied orbitals:    7
+     Virtual orbitals:     85
+     Molecular orbitals:   92
+     Atomic orbitals:      92
+
+   - Number of ground state amplitudes:
+
+     Single excitation amplitudes:  595
+     Double excitation amplitudes:  177310
+
+
+  Cholesky-decomposing electron repulsion integrals
+  =================================================
+
+  Cholesky decomposition of electronic repulsion integrals solver
+  ---------------------------------------------------------------
+
+  Performs a Cholesky decomposition of the two-electron electronic repulsion 
+  integrals in the atomic orbital basis,
+
+  (ab|cd) = sum_J L_ab^J L_cd^J.
+
+  Once the Cholesky basis has been determined, the vectors L^J are constructed 
+  and stored to disk. These may either be used directly, or be transformed 
+  to the MO basis for use in post-HF calculations. For more information, 
+  see S. D. Folkestad, E. F. Kjønstad and H. Koch, JCP, 150(19), (2019)
+
+  - Cholesky decomposition settings:
+
+     Target threshold is:   0.10E-05
+     Span factor:           0.10E-01
+     Max qual:                  1000
+
+  - Cholesky decomposition ao details:
+
+     Total number of AOs:                    92
+     Total number of shell pairs:           406
+     Total number of AO pairs:             4278
+
+     Significant shell pairs:               404
+     Significant AO pairs:                 4274
+
+     Construct shell pairs:                 406
+     Construct AO pairs:                   4278
+
+  Iter.  #Sign. ao pairs / shell pairs   Max diagonal    #Qualified    #Cholesky    Cholesky array size
+  -------------------------------------------------------------------------------------------------------
+     1              4257 /     397       0.54997E+01         498             41            174537
+     2              3729 /     312       0.53041E-01        1000            347           1293963
+     3              2558 /     154       0.40083E-02         868            477           1220166
+     4                 6 /       2       0.36699E-04        1000            677              4062
+     5                 0 /       0       0.26537E-05           5            682                 0
+  -------------------------------------------------------------------------------------------------------
+
+  - Summary of Cholesky decomposition of electronic repulsion integrals:
+
+     Final number of Cholesky vectors: 682
+
+ - Testing the Cholesky decomposition decomposition electronic repulsion integrals:
+
+     Maximal difference between approximate and actual diagonal:              0.9675E-06
+     Minimal element of difference between approximate and actual diagonal:  -0.1002E-14
+
+  - Settings for integral handling:
+
+     Cholesky vectors in memory: True
+     ERI matrix in memory:       True
+
+  - Finished decomposing the ERIs.
+
+  Total wall time (s): 0.454
+  Total cpu time (s):  5.162
+
+
+  Determining CC cluster amplitudes
+  =================================
+
+   - DIIS coupled cluster ground state solver
+  ----------------------------------------------
+
+  A DIIS CC ground state amplitude equations solver. It uses an extrapolation 
+  of previous quasi-Newton perturbation theory estimates of the next amplitudes. 
+  See Helgaker et al., Molecular Electronic Structure Theory, Chapter 
+  13.
+
+  - CC ground state solver settings:
+
+  - Convergence thresholds:
+     Residual threshold:            0.1000E-06
+     Max number of iterations:      100
+
+  Requested restart. Reading in solution from file.
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (cc_gs_diis_errors): file
+     Storage (cc_gs_diis_parameters): file
+
+  Iteration    Energy (a.u.)        |omega|       Delta E (a.u.)
+  ---------------------------------------------------------------
+    1          -124.512373794588     0.1143E+00     0.1245E+03
+    2          -124.536680665683     0.5399E-02     0.2431E-01
+    3          -124.537682262604     0.8249E-03     0.1002E-02
+    4          -124.537828325325     0.8449E-04     0.1461E-03
+    5          -124.537835056813     0.3816E-05     0.6731E-05
+    6          -124.537834882855     0.2784E-06     0.1740E-06
+    7          -124.537834874746     0.2485E-07     0.8110E-08
+  ---------------------------------------------------------------
+  Convergence criterion met in 7 iterations!
+
+  - Ground state summary:
+
+     Final ground state energy (a.u.):  -124.537834874746
+
+     Correlation energy (a.u.):           -0.380829131634
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         t(a,i)
+     -----------------------------------
+       10      7        0.016319780731
+        6      6       -0.016294421443
+        5      5       -0.016294421093
+        6      5       -0.014167108931
+        5      6        0.014167108802
+       20      7       -0.012869313461
+        1      5        0.009859961180
+        2      6        0.009859960969
+       15      7       -0.009651723544
+       18      5       -0.008876861476
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         t(ai,bj)
+     --------------------------------------------------
+        6      7       6      7       -0.093055800788
+        5      7       5      7       -0.093055798180
+        1      7       5      7        0.043608761551
+        2      7       6      7        0.043608761235
+        5      7      18      7       -0.041214709839
+        6      7      17      7       -0.041214708446
+       19      7      19      7       -0.027898122189
+       16      7      19      7       -0.022299923284
+       18      7      18      7       -0.021767929752
+       17      7      17      7       -0.021767928961
+     --------------------------------------------------
+
+  - Finished solving the CC3 ground state equations
+
+  Total wall time (s): 8.054
+  Total cpu time (s):  86.541
+
+
+  Determining CC multipliers
+  ==========================
+
+   - DIIS coupled cluster multipliers solver
+  ---------------------------------------------
+
+  A DIIS CC multiplier equations solver. It combines a quasi-Newton perturbation 
+  theory estimate of the next multipliers, using least square fitting 
+  to find an an optimal combination of previous estimates such that the 
+  update is minimized.
+
+  See Helgaker et al., Molecular Electronic Structure Theory, Chapter 
+  13, for the more details on this algorithm.
+
+  - DIIS CC multipliers solver settings:
+
+     Residual threshold:        0.10E-06
+     Max number of iterations:       100
+
+  - DIIS tool settings:
+
+     DIIS dimension:   8
+     Storage (cc_multipliers_diis_errors): file
+     Storage (cc_multipliers_diis_parameters): file
+
+  Requested restart. Reading multipliers from file.
+
+  Iteration    Norm residual
+  ----------------------------
+    1          0.1719E+01
+    2          0.5889E-01
+    3          0.7983E-02
+    4          0.8415E-03
+    5          0.5253E-04
+    6          0.2995E-05
+    7          0.1943E-06
+    8          0.1273E-07
+  ----------------------------
+  Convergence criterion met in 8 iterations!
+
+  - Finished solving the cc3 multipliers equations
+
+  Total wall time (s): 10.566
+  Total cpu time (s):  114.121
+
+  - CC multipliers solver summary:
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         tbar(a,i)
+     -----------------------------------
+       10      7        0.031022397844
+        6      6       -0.028367425498
+        5      5       -0.028367424753
+        6      5       -0.024663926115
+        5      6        0.024663925842
+       20      7       -0.024014548411
+       15      7       -0.018403872081
+        1      5        0.017491164160
+        2      6        0.017491163752
+       18      5       -0.014715236619
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         tbar(ai,bj)
+     --------------------------------------------------
+        6      7       6      7       -0.173335895331
+        5      7       5      7       -0.173335890424
+        1      7       5      7        0.081200981604
+        2      7       6      7        0.081200981001
+        5      7      18      7       -0.076594592979
+        6      7      17      7       -0.076594590263
+       19      7      19      7       -0.052287082545
+       16      7      19      7       -0.041915521187
+       18      7      18      7       -0.040672892818
+       17      7      17      7       -0.040672891309
+     --------------------------------------------------
+
+
+  Determining CC excited state amplitudes
+  =======================================
+
+  DIIS eigenvalue equation solver
+  -------------------------------
+
+  A DIIS solver that solves an eigenvalue equation: M x = omega x. The 
+  eigenvalue problem is solved by DIIS extrapolation of residuals for 
+  each eigenvector. More on the DIIS algorithm can be found in P. Pulay, 
+  Chemical Physics Letters, 73(2), 393-398 (1980).
+
+  - DIIS solver settings
+
+     Number of singlet states:               5
+     Max number of iterations:             100
+     Restarting right vector 1 from file r_001.
+     Restarting right vector 2 from file r_002.
+     Restarting right vector 3 from file r_003.
+     Restarting right vector 4 from file r_004.
+     Restarting right vector 5 from file r_005.
+
+  Iteration:     1
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.240449025781     0.8100E-01     0.2404E+00
+     2      0.240449009794     0.8100E-01     0.2404E+00
+     3      0.310129106205     0.7025E-01     0.3101E+00
+     4      0.325087001249     0.6278E-01     0.3251E+00
+     5      0.337438281218     0.6451E-01     0.3374E+00
+  ------------------------------------------------------
+
+  Iteration:     2
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.235466370171     0.3037E-01     0.4983E-02
+     2      0.235466374634     0.3037E-01     0.4983E-02
+     3      0.303710977566     0.2662E-01     0.6418E-02
+     4      0.320165740129     0.2554E-01     0.4921E-02
+     5      0.332436641847     0.2386E-01     0.5002E-02
+  ------------------------------------------------------
+
+  Iteration:     3
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234702681341     0.9248E-02     0.7637E-03
+     2      0.234702678639     0.9248E-02     0.7637E-03
+     3      0.302473080688     0.9370E-02     0.1238E-02
+     4      0.318886637026     0.1007E-01     0.1279E-02
+     5      0.331541298363     0.8975E-02     0.8953E-03
+  ------------------------------------------------------
+
+  Iteration:     4
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234691671381     0.3662E-02     0.1101E-04
+     2      0.234691675485     0.3662E-02     0.1100E-04
+     3      0.302469313473     0.4801E-02     0.3767E-05
+     4      0.318860936426     0.6084E-02     0.2570E-04
+     5      0.331458815936     0.6821E-02     0.8248E-04
+  ------------------------------------------------------
+
+  Iteration:     5
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234713104969     0.1475E-02     0.2143E-04
+     2      0.234713105658     0.1475E-02     0.2143E-04
+     3      0.302431041704     0.2131E-02     0.3827E-04
+     4      0.318753414915     0.3970E-02     0.1075E-03
+     5      0.331599524834     0.6375E-02     0.1407E-03
+  ------------------------------------------------------
+
+  Iteration:     6
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234708665923     0.5895E-03     0.4439E-05
+     2      0.234708667440     0.5895E-03     0.4438E-05
+     3      0.302400080212     0.1155E-02     0.3096E-04
+     4      0.318676168026     0.3201E-02     0.7725E-04
+     5      0.331645967688     0.3731E-02     0.4644E-04
+  ------------------------------------------------------
+
+  Iteration:     7
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234704712539     0.2288E-03     0.3953E-05
+     2      0.234704714174     0.2288E-03     0.3953E-05
+     3      0.302386589611     0.8151E-03     0.1349E-04
+     4      0.318682473259     0.3233E-02     0.6305E-05
+     5      0.331637749973     0.1594E-02     0.8218E-05
+  ------------------------------------------------------
+
+  Iteration:     8
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234704407497     0.8470E-04     0.3050E-06
+     2      0.234704409115     0.8470E-04     0.3051E-06
+     3      0.302366152784     0.5792E-03     0.2044E-04
+     4      0.318786492573     0.3299E-02     0.1040E-03
+     5      0.331626582314     0.6949E-03     0.1117E-04
+  ------------------------------------------------------
+
+  Iteration:     9
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234704195605     0.3201E-04     0.2119E-06
+     2      0.234704197289     0.3201E-04     0.2118E-06
+     3      0.302362313187     0.4422E-03     0.3840E-05
+     4      0.318782540220     0.2287E-02     0.3952E-05
+     5      0.331626911271     0.3124E-03     0.3290E-06
+  ------------------------------------------------------
+
+  Iteration:    10
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703991568     0.1531E-04     0.2040E-06
+     2      0.234703993252     0.1531E-04     0.2040E-06
+     3      0.302363542113     0.3446E-03     0.1229E-05
+     4      0.318754551056     0.1118E-02     0.2799E-04
+     5      0.331629172956     0.1249E-03     0.2262E-05
+  ------------------------------------------------------
+
+  Iteration:    11
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.1995E-06
+     2      0.234703793771     0.6583E-05     0.1995E-06
+     3      0.302362323027     0.2536E-03     0.1219E-05
+     4      0.318766696468     0.5245E-03     0.1215E-04
+     5      0.331631569710     0.5605E-04     0.2397E-05
+  ------------------------------------------------------
+
+  Iteration:    12
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.0000E+00
+     2      0.234703793771     0.6583E-05     0.0000E+00
+     3      0.302362172040     0.1039E-03     0.1510E-06
+     4      0.318770876145     0.2624E-03     0.4180E-05
+     5      0.331632113351     0.2834E-04     0.5436E-06
+  ------------------------------------------------------
+
+  Iteration:    13
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.0000E+00
+     2      0.234703793771     0.6583E-05     0.0000E+00
+     3      0.302362797659     0.4807E-04     0.6256E-06
+     4      0.318769481498     0.1293E-03     0.1395E-05
+     5      0.331632117176     0.1400E-04     0.3825E-08
+  ------------------------------------------------------
+
+  Iteration:    14
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.0000E+00
+     2      0.234703793771     0.6583E-05     0.0000E+00
+     3      0.302363010120     0.2176E-04     0.2125E-06
+     4      0.318769463381     0.5545E-04     0.1812E-07
+     5      0.331632115862     0.6292E-05     0.1314E-08
+  ------------------------------------------------------
+
+  Iteration:    15
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.0000E+00
+     2      0.234703793771     0.6583E-05     0.0000E+00
+     3      0.302362927010     0.1068E-04     0.8311E-07
+     4      0.318769118328     0.2200E-04     0.3451E-06
+     5      0.331632115862     0.6292E-05     0.0000E+00
+  ------------------------------------------------------
+
+  Iteration:    16
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.0000E+00
+     2      0.234703793771     0.6583E-05     0.0000E+00
+     3      0.302362877815     0.4875E-05     0.4919E-07
+     4      0.318768924527     0.1009E-04     0.1938E-06
+     5      0.331632115862     0.6292E-05     0.0000E+00
+  ------------------------------------------------------
+
+  Iteration:    17
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703792071     0.6583E-05     0.0000E+00
+     2      0.234703793771     0.6583E-05     0.0000E+00
+     3      0.302362877815     0.4875E-05     0.0000E+00
+     4      0.318768959538     0.4517E-05     0.3501E-07
+     5      0.331632115862     0.6292E-05     0.0000E+00
+  ------------------------------------------------------
+
+  - Resorting roots according to eigenvalue.
+  Convergence criterion met in 17 iterations!
+
+  - Summary for excited state calculation:
+
+     Spin symmetry: singlet
+
+  - Excitation vector amplitudes:
+
+     Electronic state nr. 1
+
+     Energy (Hartree):                  0.234703792071
+     Fraction singles (|R1|/|R|):       0.969701064361
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         R(a,i)
+     -----------------------------------
+        6      7       -0.715714296078
+        2      7        0.603824946269
+       17      7       -0.132030645306
+        1      7        0.101136220702
+       12      7        0.094898994497
+       13      7       -0.088932958219
+        6      4       -0.064747958117
+       11      7        0.056601118785
+       27      7        0.040238862119
+       17      4       -0.034849626446
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         R(ai,bj)
+     --------------------------------------------------
+        2      7      19      7       -0.058462146223
+        6      7      19      7        0.057558094176
+        6      7      10      7        0.053989015699
+        6      7      20      7       -0.050610193626
+        2      7      16      7       -0.044789605220
+        2      7       4      7        0.041982111074
+        6      7      25      7       -0.040191286427
+        5      7      26      7       -0.040191276963
+        6      7       7      7        0.034070033679
+       17      7      20      7       -0.031909773535
+     --------------------------------------------------
+
+     Electronic state nr. 2
+
+     Energy (Hartree):                  0.234703793771
+     Fraction singles (|R1|/|R|):       0.969701064212
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         R(a,i)
+     -----------------------------------
+        5      7        0.715722947900
+        1      7       -0.604660753633
+       18      7        0.132238464224
+        2      7        0.096013033476
+       11      7       -0.095375473898
+       14      7        0.089076277586
+        5      4        0.064748745220
+       12      7        0.055794479586
+       28      7       -0.040328694070
+       18      4        0.034904478609
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         R(ai,bj)
+     --------------------------------------------------
+        1      7      19      7        0.058543069380
+        5      7      19      7       -0.057558790589
+        5      7      10      7       -0.053989671645
+        5      7      20      7        0.050610811297
+        1      7      16      7        0.044851599454
+        1      7       4      7       -0.042040220767
+        5      7      25      7       -0.040317575863
+        6      7      26      7        0.040317570593
+        5      7       7      7       -0.034070447290
+       18      7      20      7        0.031959996319
+     --------------------------------------------------
+
+     Electronic state nr. 3
+
+     Energy (Hartree):                  0.302362877815
+     Fraction singles (|R1|/|R|):       0.967306936511
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         R(a,i)
+     -----------------------------------
+        3      7        0.777336465487
+        4      7        0.491243161827
+       10      7       -0.259862986373
+       16      7       -0.087304644921
+        7      7       -0.076968976680
+       15      7        0.050646251323
+        6      6        0.031345727682
+        5      5        0.031345725915
+        6      5        0.027253396854
+        5      6       -0.027253396208
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         R(ai,bj)
+     --------------------------------------------------
+        3      7       4      7        0.088400677312
+        3      7      16      7       -0.081481774550
+        3      7      19      7       -0.077664287783
+        4      7      16      7       -0.049283990887
+        4      7       4      7        0.044414264652
+        4      7      19      7       -0.043853218291
+        4      7      10      7       -0.037825663292
+        3      7       7      7       -0.035400400236
+        6      6       3      7       -0.034483646012
+        5      5       3      7       -0.034483645440
+     --------------------------------------------------
+
+     Electronic state nr. 4
+
+     Energy (Hartree):                  0.318768959538
+     Fraction singles (|R1|/|R|):       0.970860671083
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         R(a,i)
+     -----------------------------------
+        4      7        0.815657111049
+        3      7       -0.441576811982
+       10      7        0.254264859361
+       15      7       -0.086923358620
+        7      7       -0.049872517682
+       16      7       -0.049531871170
+       20      7       -0.044092336351
+       13      6        0.014473864303
+       14      5        0.014473857099
+        5      5        0.014152256570
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         R(ai,bj)
+     --------------------------------------------------
+        4      7      16      7       -0.082137211887
+        4      7       4      7        0.078839921670
+        4      7      19      7       -0.077145230934
+        6      7      17      7       -0.049271892896
+        5      7      18      7       -0.049271870149
+        3      7      16      7        0.047164060760
+        3      7      19      7        0.044548398777
+        4      7       7      7       -0.037198176739
+        6      7       6      7       -0.034831130900
+        5      7       5      7       -0.034831109112
+     --------------------------------------------------
+
+     Electronic state nr. 5
+
+     Energy (Hartree):                  0.331632115862
+     Fraction singles (|R1|/|R|):       0.970311408465
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         R(a,i)
+     -----------------------------------
+        1      7        0.725007862561
+        5      7        0.560764707802
+       14      7        0.201348007124
+       18      7        0.196978936608
+        2      7       -0.117211825065
+        5      4        0.038488080187
+       13      7       -0.037923530868
+       17      7       -0.036246281170
+       11      7       -0.035425936836
+       12      7        0.020857914220
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         R(ai,bj)
+     --------------------------------------------------
+        1      7       4      7        0.106653277468
+        1      7      16      7       -0.089137155324
+        1      7      19      7       -0.084042703536
+        1      7       7      7       -0.043503671204
+        5      7      10      7       -0.041254952375
+        5      7      20      7        0.037827816648
+        5      7      19      7       -0.036345841328
+       17      6       1      7       -0.028201523089
+        6      6       1      7       -0.028135858661
+       18      5       1      7       -0.027693582115
+     --------------------------------------------------
+
+  - CC3 excitation energies:
+
+                                      Excitation energy
+                          ------------------------------------------
+      State                (Hartree)             (eV)
+     ---------------------------------------------------------------
+        1                  0.234703792071        6.386615486396
+        2                  0.234703793771        6.386615532657
+        3                  0.302362877815        8.227712986349
+        4                  0.318768959538        8.674145209192
+        5                  0.331632115862        9.024169521352
+     ---------------------------------------------------------------
+     eV/Hartree (CODATA 2014): 27.21138602
+
+
+  Determining CC excited state amplitudes
+  =======================================
+
+  DIIS eigenvalue equation solver
+  -------------------------------
+
+  A DIIS solver that solves an eigenvalue equation: M x = omega x. The 
+  eigenvalue problem is solved by DIIS extrapolation of residuals for 
+  each eigenvector. More on the DIIS algorithm can be found in P. Pulay, 
+  Chemical Physics Letters, 73(2), 393-398 (1980).
+
+  - DIIS solver settings
+
+     Number of singlet states:               5
+     Max number of iterations:             100
+     Restarting left vector 1 from file l_001.
+     Restarting left vector 2 from file l_002.
+     Restarting left vector 3 from file l_003.
+     Restarting left vector 4 from file l_004.
+     Restarting left vector 5 from file l_005.
+
+  Iteration:     1
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.240929761793     0.1713E+00     0.2409E+00
+     2      0.240929771299     0.1713E+00     0.2409E+00
+     3      0.305815972961     0.1838E+00     0.3058E+00
+     4      0.323399427845     0.1703E+00     0.3234E+00
+     5      0.335350372887     0.1737E+00     0.3354E+00
+  ------------------------------------------------------
+
+  Iteration:     2
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.235503422789     0.4531E-01     0.5426E-02
+     2      0.235503396493     0.4531E-01     0.5426E-02
+     3      0.302871242959     0.5365E-01     0.2945E-02
+     4      0.318984066619     0.4464E-01     0.4415E-02
+     5      0.331547530837     0.4521E-01     0.3803E-02
+  ------------------------------------------------------
+
+  Iteration:     3
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.235182499032     0.1502E-01     0.3209E-03
+     2      0.235182498223     0.1502E-01     0.3209E-03
+     3      0.302016098847     0.2036E-01     0.8551E-03
+     4      0.319376290985     0.1810E-01     0.3922E-03
+     5      0.331643566995     0.1819E-01     0.9604E-04
+  ------------------------------------------------------
+
+  Iteration:     4
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234769330992     0.6019E-02     0.4132E-03
+     2      0.234769325570     0.6018E-02     0.4132E-03
+     3      0.302821222667     0.9166E-02     0.8051E-03
+     4      0.318757272996     0.7930E-02     0.6190E-03
+     5      0.331568902464     0.1603E-01     0.7466E-04
+  ------------------------------------------------------
+
+  Iteration:     5
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234793476241     0.2891E-02     0.2415E-04
+     2      0.234793479978     0.2891E-02     0.2415E-04
+     3      0.302265723866     0.4140E-02     0.5555E-03
+     4      0.318969977173     0.5562E-02     0.2127E-03
+     5      0.331848940245     0.1107E-01     0.2800E-03
+  ------------------------------------------------------
+
+  Iteration:     6
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234704060025     0.1189E-02     0.8942E-04
+     2      0.234704061213     0.1188E-02     0.8942E-04
+     3      0.302412991147     0.2511E-02     0.1473E-03
+     4      0.318711358598     0.3472E-02     0.2586E-03
+     5      0.331716998327     0.4788E-02     0.1319E-03
+  ------------------------------------------------------
+
+  Iteration:     7
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234710695944     0.4293E-03     0.6636E-05
+     2      0.234710698614     0.4293E-03     0.6637E-05
+     3      0.302372468730     0.1664E-02     0.4052E-04
+     4      0.318710366565     0.2988E-02     0.9920E-06
+     5      0.331700739787     0.1738E-02     0.1626E-04
+  ------------------------------------------------------
+
+  Iteration:     8
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234702080883     0.1558E-03     0.8615E-05
+     2      0.234702082884     0.1558E-03     0.8616E-05
+     3      0.302352630747     0.1326E-02     0.1984E-04
+     4      0.318675803818     0.2882E-02     0.3456E-04
+     5      0.331653330169     0.7969E-03     0.4741E-04
+  ------------------------------------------------------
+
+  Iteration:     9
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703181938     0.6140E-04     0.1101E-05
+     2      0.234703183892     0.6140E-04     0.1101E-05
+     3      0.302364154708     0.9780E-03     0.1152E-04
+     4      0.318684017217     0.2783E-02     0.8213E-05
+     5      0.331633255668     0.3574E-03     0.2007E-04
+  ------------------------------------------------------
+
+  Iteration:    10
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703302291     0.2983E-04     0.1204E-06
+     2      0.234703304151     0.2983E-04     0.1203E-06
+     3      0.302370644385     0.7423E-03     0.6490E-05
+     4      0.318751829133     0.1742E-02     0.6781E-04
+     5      0.331636170789     0.1671E-03     0.2915E-05
+  ------------------------------------------------------
+
+  Iteration:    11
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703471865     0.1253E-04     0.1696E-06
+     2      0.234703473518     0.1253E-04     0.1694E-06
+     3      0.302370824925     0.5138E-03     0.1805E-06
+     4      0.318764680440     0.8746E-03     0.1285E-04
+     5      0.331629211175     0.6657E-04     0.6960E-05
+  ------------------------------------------------------
+
+  Iteration:    12
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703769855     0.4488E-05     0.2980E-06
+     2      0.234703771552     0.4488E-05     0.2980E-06
+     3      0.302369835995     0.2455E-03     0.9889E-06
+     4      0.318768219490     0.3858E-03     0.3539E-05
+     5      0.331632091055     0.2728E-04     0.2880E-05
+  ------------------------------------------------------
+
+  Iteration:    13
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703769855     0.4488E-05     0.0000E+00
+     2      0.234703771552     0.4488E-05     0.0000E+00
+     3      0.302364708570     0.9983E-04     0.5127E-05
+     4      0.318772030900     0.1897E-03     0.3811E-05
+     5      0.331632043641     0.1112E-04     0.4741E-07
+  ------------------------------------------------------
+
+  Iteration:    14
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703769855     0.4488E-05     0.0000E+00
+     2      0.234703771552     0.4488E-05     0.0000E+00
+     3      0.302361551056     0.4888E-04     0.3158E-05
+     4      0.318770891104     0.9340E-04     0.1140E-05
+     5      0.331632233130     0.5919E-05     0.1895E-06
+  ------------------------------------------------------
+
+  Iteration:    15
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703769855     0.4488E-05     0.0000E+00
+     2      0.234703771552     0.4488E-05     0.0000E+00
+     3      0.302362272502     0.2268E-04     0.7214E-06
+     4      0.318769235378     0.4102E-04     0.1656E-05
+     5      0.331632233130     0.5919E-05     0.0000E+00
+  ------------------------------------------------------
+
+  Iteration:    16
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703769855     0.4488E-05     0.0000E+00
+     2      0.234703771552     0.4488E-05     0.0000E+00
+     3      0.302362578734     0.1064E-04     0.3062E-06
+     4      0.318768977177     0.1928E-04     0.2582E-06
+     5      0.331632233130     0.5919E-05     0.0000E+00
+  ------------------------------------------------------
+
+  Iteration:    17
+
+  Root          Eigenvalue     |residual|        Delta E
+  ------------------------------------------------------
+     1      0.234703769855     0.4488E-05     0.0000E+00
+     2      0.234703771552     0.4488E-05     0.0000E+00
+     3      0.302362795720     0.4009E-05     0.2170E-06
+     4      0.318768879037     0.8419E-05     0.9814E-07
+     5      0.331632233130     0.5919E-05     0.0000E+00
+  ------------------------------------------------------
+
+  - Resorting roots according to eigenvalue.
+  Convergence criterion met in 17 iterations!
+
+  - Summary for excited state calculation:
+
+     Spin symmetry: singlet
+
+  - Excitation vector amplitudes:
+
+     Electronic state nr. 1
+
+     Energy (Hartree):                  0.234703769855
+     Fraction singles (|L1|/|L|):       0.958677252572
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         L(a,i)
+     -----------------------------------
+        6      7       -0.707354424417
+        2      7        0.600019660502
+       17      7       -0.127644273877
+        1      7        0.095276074863
+       12      7        0.092490967995
+       13      7       -0.087907719620
+        6      4       -0.063376337302
+       11      7        0.054107044332
+       27      7        0.038204700118
+       17      4       -0.032616758843
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         L(ai,bj)
+     --------------------------------------------------
+        2      7      19      7       -0.057323937346
+        6      7      19      7        0.055927952349
+        2      7       4      7        0.044144000324
+        2      7      16      7       -0.043680972515
+        6      7      10      7        0.043661308175
+        6      7      20      7       -0.041764498644
+        6      7      25      7       -0.039729713568
+        5      7      26      7       -0.039729703321
+        5      5       2      7       -0.036327005052
+        6      7       7      7        0.033646412384
+     --------------------------------------------------
+
+     Electronic state nr. 2
+
+     Energy (Hartree):                  0.234703771552
+     Fraction singles (|L1|/|L|):       0.958677252603
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         L(a,i)
+     -----------------------------------
+        5      7        0.707345814195
+        1      7       -0.599190311893
+       18      7        0.127443691932
+        2      7        0.100359968050
+       11      7       -0.092028888377
+       14      7        0.087766411340
+        5      4        0.063375569190
+       12      7        0.054889292004
+       28      7       -0.038119609683
+       18      4        0.032565502545
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         L(ai,bj)
+     --------------------------------------------------
+        1      7      19      7        0.057244704671
+        5      7      19      7       -0.055927272285
+        1      7       4      7       -0.044082983115
+        5      7      10      7       -0.043660780052
+        1      7      16      7        0.043620593731
+        5      7      20      7        0.041763996148
+        5      7      25      7       -0.039605255909
+        6      7      26      7        0.039605251702
+        6      6       1      7        0.036283279210
+        5      7       7      7       -0.033646004508
+     --------------------------------------------------
+
+     Electronic state nr. 3
+
+     Energy (Hartree):                  0.302362795720
+     Fraction singles (|L1|/|L|):       0.933824881422
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         L(a,i)
+     -----------------------------------
+        3      7        0.752342464352
+        4      7        0.471250399003
+       10      7       -0.251784813095
+       16      7       -0.083601376066
+        7      7       -0.072154958757
+       15      7        0.049225299444
+        6      6        0.029649172244
+        5      5        0.029649170080
+        6      5        0.025778332092
+        5      6       -0.025778331300
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         L(ai,bj)
+     --------------------------------------------------
+        4      7       4      7        0.088645956598
+        3      7       4      7        0.085220401646
+        3      7      16      7       -0.077178320512
+        3      7      19      7       -0.074303384290
+        6      6       3      7       -0.071478352539
+        5      5       3      7       -0.071478350592
+        6      5       3      7       -0.062146520750
+        5      6       3      7        0.062146520038
+       17      6       3      7       -0.056535089054
+       18      5       3      7       -0.056535086949
+     --------------------------------------------------
+
+     Electronic state nr. 4
+
+     Energy (Hartree):                  0.318768879037
+     Fraction singles (|L1|/|L|):       0.941810985784
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         L(a,i)
+     -----------------------------------
+        4      7        0.790335175110
+        3      7       -0.430878522846
+       10      7        0.245831359800
+       15      7       -0.083093466005
+        7      7       -0.049433686321
+       16      7       -0.048588493263
+       20      7       -0.041023519525
+       13      6        0.013880122930
+       14      5        0.013880116172
+        6      6        0.013142355613
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         L(ai,bj)
+     --------------------------------------------------
+        4      7       4      7        0.158855322648
+        4      7      16      7       -0.078813036467
+        4      7      19      7       -0.074178569582
+        6      7       6      7       -0.063749155851
+        5      7       5      7       -0.063749113719
+        6      6       4      7       -0.048678610232
+        5      5       4      7       -0.048678599918
+        6      7      17      7       -0.045682723717
+        5      7      18      7       -0.045682701955
+        3      7      16      7        0.045332816455
+     --------------------------------------------------
+
+     Electronic state nr. 5
+
+     Energy (Hartree):                  0.331632233130
+     Fraction singles (|L1|/|L|):       0.949712496945
+
+     Largest single amplitudes:
+     -----------------------------------
+        a       i         L(a,i)
+     -----------------------------------
+        1      7        0.711866754339
+        5      7        0.547091848058
+       14      7        0.197048357020
+       18      7        0.190255197464
+        2      7       -0.115087346319
+        5      4        0.038064097149
+       13      7       -0.037113704234
+       17      7       -0.035009043574
+       11      7       -0.032562714241
+       12      7        0.019172119393
+     ------------------------------------
+
+     Largest double amplitudes:
+     --------------------------------------------------
+        a      i       b      j         L(ai,bj)
+     --------------------------------------------------
+        1      7       4      7        0.107104719662
+        1      7      16      7       -0.086020380502
+        1      7      19      7       -0.081434260763
+        6      6       1      7       -0.060944549659
+        5      5       1      7       -0.060693139324
+       18      5       1      7       -0.054239857991
+       17      6       1      7       -0.053991896782
+        6      5       1      7       -0.053095197328
+        5      6       1      7        0.052939183433
+       20      4       1      7        0.044529158197
+     --------------------------------------------------
+
+  - CC3 excitation energies:
+
+                                      Excitation energy
+                          ------------------------------------------
+      State                (Hartree)             (eV)
+     ---------------------------------------------------------------
+        1                  0.234703769855        6.386614881880
+        2                  0.234703771552        6.386614928052
+        3                  0.302362795720        8.227710752422
+        4                  0.318768879037        8.674143018639
+        5                  0.331632233130        9.024172712373
+     ---------------------------------------------------------------
+     eV/Hartree (CODATA 2014): 27.21138602
+
+
+  Biorthonormalization of excited CC states
+  =========================================
+
+     Found a 2-fold degeneracy of the states: 1, 2.
+
+     Found a 2-fold degeneracy of the states: 1, 2.
+
+     Found states that are close in energy:
+     --------------------------------------
+     State     Excitation Energy
+       1          0.234703792071
+       2          0.234703793771
+
+
+  Determining CC EOM transition moments
+  =====================================
+
+  :: EOM properties calculation
+
+  - Summary of EOM transition properties calculation:
+
+     States n = 0 and m = 1:
+     -------------------------
+     Calculation type:                               EOM
+     Excitation energy (n->m) [E_h]:      0.234703792071
+     Excitation energy (n->m) [eV]:       6.386615486396
+     Hartree-to-eV (CODATA 2014):           27.21138602
+
+                   Transition moments [a.u.]        Transition strength [a.u.]
+     --------------------------------------------------------------------------
+     Comp.      < n | r | m >     < m | r | n >    < n | r | m > < m | r | n >
+     --------------------------------------------------------------------------
+     X          -0.8750921304     -1.6509174477            1.4447048664
+     Y          -0.1589592407     -0.3143688850            0.0499718392
+     Z           0.0000000000      0.0000000000            0.0000000000
+     --------------------------------------------------------------------------
+     Oscillator strength (length gauge):     0.233870860496
+
+     States n = 0 and m = 2:
+     -------------------------
+     Calculation type:                               EOM
+     Excitation energy (n->m) [E_h]:      0.234703793771
+     Excitation energy (n->m) [eV]:       6.386615532657
+     Hartree-to-eV (CODATA 2014):           27.21138602
+
+                   Transition moments [a.u.]        Transition strength [a.u.]
+     --------------------------------------------------------------------------
+     Comp.      < n | r | m >     < m | r | n >    < n | r | m > < m | r | n >
+     --------------------------------------------------------------------------
+     X          -0.1663730492     -0.3003602023            0.0499718427
+     Y           0.8737129036      1.6535234472            1.4447047723
+     Z           0.0000000000      0.0000000000            0.0000000000
+     --------------------------------------------------------------------------
+     Oscillator strength (length gauge):     0.233870848001
+
+     States n = 0 and m = 3:
+     -------------------------
+     Calculation type:                               EOM
+     Excitation energy (n->m) [E_h]:      0.302362877815
+     Excitation energy (n->m) [eV]:       8.227712986349
+     Hartree-to-eV (CODATA 2014):           27.21138602
+
+                   Transition moments [a.u.]        Transition strength [a.u.]
+     --------------------------------------------------------------------------
+     Comp.      < n | r | m >     < m | r | n >    < n | r | m > < m | r | n >
+     --------------------------------------------------------------------------
+     X          -0.0000000000      0.0000000000           -0.0000000000
+     Y          -0.0000000000     -0.0000000000            0.0000000000
+     Z           0.4245323963      0.8241169784            0.3498643556
+     --------------------------------------------------------------------------
+     Oscillator strength (length gauge):     0.070523995610
+
+     States n = 0 and m = 4:
+     -------------------------
+     Calculation type:                               EOM
+     Excitation energy (n->m) [E_h]:      0.318768959538
+     Excitation energy (n->m) [eV]:       8.674145209192
+     Hartree-to-eV (CODATA 2014):           27.21138602
+
+                   Transition moments [a.u.]        Transition strength [a.u.]
+     --------------------------------------------------------------------------
+     Comp.      < n | r | m >     < m | r | n >    < n | r | m > < m | r | n >
+     --------------------------------------------------------------------------
+     X           0.0000000000      0.0000000000            0.0000000000
+     Y           0.0000000000     -0.0000000000           -0.0000000000
+     Z          -0.5550106800     -1.0702598304            0.5940056362
+     --------------------------------------------------------------------------
+     Oscillator strength (length gauge):     0.126233705746
+
+     States n = 0 and m = 5:
+     -------------------------
+     Calculation type:                               EOM
+     Excitation energy (n->m) [E_h]:      0.331632115862
+     Excitation energy (n->m) [eV]:       9.024169521352
+     Hartree-to-eV (CODATA 2014):           27.21138602
+
+                   Transition moments [a.u.]        Transition strength [a.u.]
+     --------------------------------------------------------------------------
+     Comp.      < n | r | m >     < m | r | n >    < n | r | m > < m | r | n >
+     --------------------------------------------------------------------------
+     X           0.0248084604      0.0477931607            0.0011856747
+     Y          -0.1344251231     -0.2589684572            0.0348118667
+     Z          -0.0000000000      0.0000000000           -0.0000000000
+     --------------------------------------------------------------------------
+     Oscillator strength (length gauge):     0.007958627227
+
+  Peak memory usage during the execution of eT: 1.316834 GB
+
+  Total wall time in eT (s): 146.084
+  Total cpu time in eT (s):  1633.060
+
+  Calculation end:2026-04-22 14:44:36 UTC +01:00
+
+  - Implementation references:
+
+     eT: https://doi.org/10.1063/5.0004713
+     CC3: https://doi.org/10.1021/acs.jctc.0c00686
+     Cholesky decomposition of ERIs: https://doi.org/10.1063/1.5083802
+     Multimodel Newton algorithm: https://doi.org/10.1063/5.0010989
+
+  eT terminated successfully!
