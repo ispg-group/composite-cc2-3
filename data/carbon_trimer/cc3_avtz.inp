@@ -31,7 +31,7 @@
 
 - solver cc es
    residual threshold: 1.0d-5
-   singlet states: 5
+   singlet states: 10
    algorithm: diis
 
 - solver cc response
