@@ -1,0 +1,45 @@
+- system
+   charge: 0
+
+- memory
+   available: 100
+
+- do
+   restart
+   response
+
+- method
+   hf
+   ccsd
+
+- cc response
+   eom
+   dipole length
+   transition moments
+
+- solver scf
+   residual threshold: 1.0d-8
+
+- solver cholesky
+   threshold: 1.0d-6
+
+- solver cc gs
+   residual threshold: 1.0d-7
+
+- solver cc multipliers
+   threshold: 1.0d-7
+
+- solver cc es
+   residual threshold: 1.0d-5
+   singlet states: 4
+   algorithm: davidson
+
+- solver cc response
+  storage: memory
+  threshold: 1.0d-3
+
+- geometry
+basis: aug-cc-pVTZ
+H  -1.35616931 0.00000000 1.25042412
+P  0.04823015 0.00000000 0.96611074
+S  0.04205365 0.00000000 -0.98309535
