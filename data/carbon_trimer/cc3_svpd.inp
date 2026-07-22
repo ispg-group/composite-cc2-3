@@ -2,11 +2,10 @@
    charge: 0
 
 - memory
-   available: 24
+   available: 100
 
 - do
    restart
-   excited state
    response
 
 - method
@@ -32,7 +31,7 @@
 
 - solver cc es
    residual threshold: 1.0d-5
-   singlet states: 5
+   singlet states: 10
    algorithm: diis
 
 - solver cc response
@@ -40,7 +39,7 @@
   threshold: 1.0d-3
 
 - geometry
-basis: def2-svpd
+basis: def2-SVPD
 C  0.00000000 0.00000000 0.00000000
 C  0.00000000 0.00000000 1.29831255
 C  0.00000000 0.00000000 -1.29831255
