@@ -7,6 +7,7 @@
 # ]
 # ///
 
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -18,12 +19,11 @@ from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 
-
 # =============================================================================
 # DEFINING FILES, COLORS AND METHODS FOR PLOTTING
 # =============================================================================
 
-BASE_DIR = Path("./")
+BASE_DIR = Path(__file__).parent
 
 FILES = {
     "cc2-svp": "all_cc2_svp_data.out",
@@ -81,7 +81,7 @@ for key, filename in FILES.items():
     path = BASE_DIR / filename
 
     if not path.exists():
-        raise FileNotFoundError(f"File not found: {path}")
+        sys.exit(f"ERROR: File not found: {path}")
 
     data[key] = pd.read_csv(path, sep=r"\s+")
 
