@@ -1,7 +1,10 @@
-METHOD=(cc2_avdz cc2_svp cc3_svp eom_ccsd)
-#METHOD=cc3_avdz
+#!/bin/bash
 
-for method in ${METHOD[@]}; do
+set -euo pipefail
+
+METHOD=(cc2_avdz cc2_svp cc3_svp eom_ccsd)
+
+for method in "${METHOD[@]}"; do
 	OUTFILE=all_${method}_data.out
 
 	echo "WATER ENERGY(eV) OSCILLATOR WALL-TIME(s)" >> "${OUTFILE}"
@@ -9,7 +12,7 @@ for method in ${METHOD[@]}; do
 	for water in $(seq 0 8); do
 		DIR=acrolein_${water}_water
 		FILE=${method}_${water}_water.out
-		cd ${DIR}
+		cd "${DIR}"
 		ENERGY=$(grep -E "Excitation energy.+\[eV\]" "${FILE}" | awk '{print $5}')
 		OSCILLATOR=$(grep -E "Oscillator strength" "${FILE}" | awk '{print $5}')
 		WALL_TIME=$(grep "Total wall time in eT (s)" "${FILE}" | awk '{print $7}')
