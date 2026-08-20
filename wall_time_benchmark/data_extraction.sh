@@ -5,7 +5,8 @@ set -euo pipefail
 METHOD=(cc2_avdz cc2_svp cc3_svp eom_ccsd)
 
 for method in "${METHOD[@]}"; do
-	OUTFILE=all_${method}_data.out
+	OUTFILE="all_${method}_data.out"
+	rm -f "$OUTFILE"
 
 	echo "WATER ENERGY(eV) OSCILLATOR WALL-TIME(s)" >> "${OUTFILE}"
 
