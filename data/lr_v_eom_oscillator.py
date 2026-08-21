@@ -1,9 +1,9 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "matplotlib>=3.10.9",
-#     "numpy>=2.2.6",
-#     "pandas>=2.3.3",
+#     "matplotlib~=3.10.9",
+#     "numpy~=2.2",
+#     "pandas~=2.3",
 # ]
 # ///
 
