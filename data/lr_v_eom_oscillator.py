@@ -84,7 +84,7 @@ for name, d in datasets.items():
             "markerfacecolor": 'black', 
             "markeredgecolor":'black', 
             "markersize": "5"},
-        labels=[name],
+        label=[name],
     )
 
 plt.axhline(0, color='gray', linestyle='--')
