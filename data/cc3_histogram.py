@@ -35,7 +35,7 @@ plt.rcParams['legend.fontsize'] = 18    # legends
 # DEFINING DATA FILE FOR PLOTTING
 # ==============================================================================================
 
-df = pd.read_csv(r"all_cc3_avtz_data.out", sep=r"\s+")
+df = pd.read_csv(r"data/all_cc3_avtz_data.out", sep=r"\s+")
 
 # ==============================================================================================
 # DEFINING FIGURE LAYOUT
