@@ -65,5 +65,5 @@ ax2.yaxis.get_major_locator().set_params(integer=True)
 # SAVE
 # ==============================================================================================
 
-plt.savefig("si-cc3-distribution.png", dpi=600)
+plt.savefig("data/si-cc3-distribution.png", dpi=600)
 plt.show()
