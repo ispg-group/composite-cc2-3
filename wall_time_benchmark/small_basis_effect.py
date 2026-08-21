@@ -12,8 +12,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib import font_manager as fm
-from matlplotlib import rcParams 
+from matplotlib import rcParams
+from matplotlib import font_manager as fm 
 
 # =================================================================================================
 # DEFINING FILES AND BASIS SETS FOR PLOTTING
