@@ -41,6 +41,11 @@ jobs:
         run: |
           uv run wall_time_benchmark/scalability_plot.py
           ls wall_time_benchmark/accuracy_v_scalability_plot.png
+
+      - name: Make Fig. 3 - Small basis set effect
+        run: |
+          uv run wall_time_benchmark/small_basis_effect.py
+          ls wall_time_benchmark/small_basis_accuracy_v_time.png
      
       - name: Make Fig. S1 - CC3 histogram
         run: |
