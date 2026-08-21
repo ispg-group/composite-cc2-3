@@ -7,14 +7,12 @@
 # ]
 # ///
 
-import sys
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import pandas as pd
-import numpy as np
-import matplotlib.cm as cm
-from matplotlib.patches import Patch
-from matplotlib import rcParams, font_manager as fm
-from pathlib import Path
+from matplotlib import font_manager as fm
+from matplotlib import rcParams
 from matplotlib.colors import to_rgba
 
 # ===================================================================================================
@@ -116,11 +114,11 @@ def find_outliers(method, column):
         else:
             print(outliers[column].to_string(index=False))
         
-for method in data.keys():
+for method, value in data.items():
     if method !="cc3":
-        if "Relative_Excitation" in data[method].columns:
+        if "Relative_Excitation" in value.columns:
             find_outliers(method, "Relative_Excitation")
-        if "Normalised_Osc" in data[method].columns:
+        if "Normalised_Osc" in value.columns:
            find_outliers(method, "Normalised_Osc")
         
 
@@ -153,11 +151,15 @@ for key, pos, color in groups:
         positions=[pos],
         patch_artist=True,
         widths=0.55,
-        boxprops=dict(facecolor=color),
-        flierprops=dict(marker='o', markerfacecolor='black', markeredgecolor='black', markersize=5),
+        boxprops={"facecolor": color},
+        flierprops={
+            "marker": 'o', 
+            "markerfacecolor": 'black', 
+            "markeredgecolor": 'black', 
+            "markersize": "5"},
     )
 
-ax[0].set_ylabel("${{E_i} - {E_{\mathrm{CC3}}}}$ (eV)")
+ax[0].set_ylabel(r"${{E_i} - {E_{\mathrm{CC3}}}}$ (eV)")
 ax[0].axhline(y=0, color='gray', linestyle='--')
 ax[0].text(0.98, 0.88, "A", transform=ax[0].transAxes,
          fontsize=22, fontweight='bold', ha='right', va='bottom')
@@ -173,11 +175,15 @@ for key, pos, color in groups:
         positions=[pos],
         patch_artist=True,
         widths=0.55,
-        boxprops=dict(facecolor=color),
-        flierprops=dict(marker='o', markerfacecolor='black', markeredgecolor='black', markersize=5),
+        boxprops={"facecolor": color},
+        flierprops={
+            "marker": 'o',
+            "markerfacecolor": 'black',
+            "markeredgecolor": 'black',
+            "markersize": "5"},
     )
 
-ax[1].set_ylabel("$({f_i} - {f_{\mathrm{CC3}}}) / {f_{\mathrm{CC3}}}$ (%)", fontsize=20)
+ax[1].set_ylabel(r"$({f_i} - {f_{\mathrm{CC3}}}) / {f_{\mathrm{CC3}}}$ (%)", fontsize=20)
 ax[1].axhline(y=0, color='gray', linestyle='--')
 ax[1].text(0.98, 0.88, "B", transform=ax[1].transAxes,
          fontsize=22, fontweight='bold', ha='right', va='bottom') #0.98, 0.88 for stacked plots
