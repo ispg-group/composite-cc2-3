@@ -60,7 +60,7 @@ for label, filename in FILES.items():
     file_path = BASE_DIR / filename
     if not file_path.exists:
         raise FileNotFoundError(f"File not found: {file_path}")
-    data[label] = pd.read_csv(file_path, delim_whitespace=True)
+    data[label] = pd.read_csv(file_path, sep=r'\s+')
 
 
 # =====================================================================================================
