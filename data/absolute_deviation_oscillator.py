@@ -7,15 +7,12 @@
 # ]
 # ///
 
-import sys
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-import numpy as np
-import matplotlib.cm as cm
-from matplotlib.patches import Patch
-from matplotlib import rcParams, font_manager as fm
-from pathlib import Path
+from matplotlib import font_manager as fm
+from matplotlib import rcParams
 from matplotlib.colors import to_rgba
 
 # ===============================================================================================
@@ -146,7 +143,7 @@ for key, pos, color in groups:
         flierprops=dict(marker="o", markerfacecolor="black", markeredgecolor="black", markersize="5"),
     )
 
-ax.set_ylabel("${f_{i}} - {f_{\mathrm{CC3}}}$", fontsize=20)
+ax.set_ylabel(r"${f_{i}} - {f_{\mathrm{CC3}}}$", fontsize=20)
 ax.ticklabel_format(axis='y', style='sci', scilimits=(0, 0), useMathText=True)
 ax.axhline(y=0, color='gray', linestyle='--')
 

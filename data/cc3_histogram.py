@@ -7,10 +7,12 @@
 # ]
 # ///
 
-import pandas as pd
-import matplotlib.pyplot as plt
-from matplotlib import rcParams, font_manager as fm
 from pathlib import Path
+
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib import font_manager as fm
+from matplotlib import rcParams
 
 # ==============================================================================================
 # OPTIONAL: SETTING GLOBAL FONT TO HELVETICA
