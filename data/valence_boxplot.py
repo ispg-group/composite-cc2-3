@@ -74,7 +74,7 @@ composite["ENERGY(eV)"] = (
 f_ratio = data["cc3_svpd"]["OSCILLATOR"] / data["cc2_svpd"]["OSCILLATOR"]
 composite["OSCILLATOR"] = (data["cc2_avtz"]["OSCILLATOR"] * f_ratio).fillna(0)
 
-composite_file = BASE_DIR / "cc2-3_composite.out"
+composite_file = BASE_DIR / "valence_cc2_3_composite.out"
 composite.to_csv(composite_file, index=False)
 print("Composite file saved to:", composite_file)
 
