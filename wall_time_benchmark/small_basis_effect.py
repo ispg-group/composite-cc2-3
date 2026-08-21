@@ -7,13 +7,13 @@
 # ]
 # ///
 
-import sys
-import matplotlib.pyplot as plt
-import pandas as pd
-import numpy as np
-from matplotlib import rcParams, font_manager as fm
 from pathlib import Path
-from matplotlib.gridspec import GridSpec
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib import font_manager as fm
+from matlplotlib import rcParams 
 
 # =================================================================================================
 # DEFINING FILES AND BASIS SETS FOR PLOTTING
@@ -166,7 +166,7 @@ oscillator_bars = ax_right.bar(
 
 ax_bottom.axhline(0, color='black', linewidth=1, linestyle='--')
 
-ax_bottom.set_ylabel("${{E_{\mathrm{CC2/3}}} - {E_{\mathrm{CC3}}}}$ (eV)")
+ax_bottom.set_ylabel(r"${{E_{\mathrm{CC2/3}}} - {E_{\mathrm{CC3}}}}$ (eV)")
 ax_right.set_ylabel(r'$f_{\mathrm{CC2/3}} - f_{\mathrm{CC3}}$ ($\times 10^{-5}$)')
 
 
@@ -204,5 +204,5 @@ align_zero(ax_bottom, ax_right)
 # SAVE
 # ==============================================================================================================
 
-plt.savefig("small_basis_accuracy_v_time.png", dpi=600, bbox_inches='tight')
+plt.savefig("wall_time_benchmark/small_basis_accuracy_v_time.png", dpi=600, bbox_inches='tight')
 plt.show()
