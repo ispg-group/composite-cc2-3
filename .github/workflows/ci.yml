@@ -44,7 +44,7 @@ jobs:
      
       - name: Make Fig. S1 - CC3 histogram
         run: |
-	  uv run data/cc3_histogram.py
+          uv run data/cc3_histogram.py
           ls data/si-cc3-distribution.png
 
       - name: Make Fig. S2 - Absolute oscillator strength deviation
