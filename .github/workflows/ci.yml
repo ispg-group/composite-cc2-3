@@ -41,6 +41,21 @@ jobs:
         run: |
           uv run wall_time_benchmark/scalability_plot.py
           ls wall_time_benchmark/accuracy_v_scalability_plot.png
+     
+      - name: Make Fig. S1 - CC3 histogram
+        run: |
+          uv run data/cc3_histogram.py
+          ls data/si-cc3-distribution.png
+
+      - name: Make Fig. S2 - Absolute oscillator strength deviation
+        run: |
+          uv run data/absolute_deviation_oscillator.py
+          ls data/si-oscillator-boxplot.png
+
+      - name: Make Fig. S3 - LR v EOM oscillator strengths
+        run: |
+          uv run data/lr_v_eom_oscillator.py
+          ls data/normalised-lr-v-eom.png
 
       # Check that there are no extra files
       # and that no existing files have been modified
