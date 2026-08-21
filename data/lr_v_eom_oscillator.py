@@ -78,8 +78,12 @@ for name, d in datasets.items():
         positions=[d["position"]],
         patch_artist=True,
         widths=0.3,
-        boxprops=dict(facecolor=d["color"]),
-        flierprops=dict(marker='o', markerfacecolor='black', markeredgecolor='black', markersize=5),
+        boxprops={"facecolor": d["color"]},
+        flierprops={
+            "marker": 'o', 
+            "markerfacecolor": 'black', 
+            "markeredgecolor":'black', 
+            "markersize": "5"},
         labels=[name],
     )
 

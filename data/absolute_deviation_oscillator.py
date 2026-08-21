@@ -139,8 +139,12 @@ for key, pos, color in groups:
         positions=[pos],
         patch_artist=True,
         widths=0.55,
-        boxprops=dict(facecolor=color),
-        flierprops=dict(marker="o", markerfacecolor="black", markeredgecolor="black", markersize="5"),
+        boxprops={"facecolor": color},
+        flierprops={
+            "marker": "o", 
+            "markerfacecolor": "black", 
+            "markeredgecolor": "black", 
+            "markersize": "5"},
     )
 
 ax.set_ylabel(r"${f_{i}} - {f_{\mathrm{CC3}}}$", fontsize=20)
