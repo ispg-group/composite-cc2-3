@@ -35,7 +35,9 @@ plt.rcParams['legend.fontsize'] = 18    # legends
 # DEFINING DATA FILE FOR PLOTTING
 # ==============================================================================================
 
-df = pd.read_csv(r"data/all_cc3_avtz_data.out", sep=r"\s+")
+BASE_DIR = Path(__file__).parent
+data_file = BASE_DIR / "all_cc3_avtz_data.out"
+df = pd.read_csv(data_file, sep=r"\s+")
 
 # ==============================================================================================
 # DEFINING FIGURE LAYOUT
@@ -65,5 +67,5 @@ ax2.yaxis.get_major_locator().set_params(integer=True)
 # SAVE
 # ==============================================================================================
 
-plt.savefig("data/si-cc3-distribution.png", dpi=600)
+plt.savefig(BASE_DIR / "si-cc3-distribution.png", dpi=600)
 plt.show()

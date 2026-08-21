@@ -158,5 +158,5 @@ ax.set_xticklabels(group_labels)
 # SAVE 
 # ====================================================================================================
 
-plt.savefig("data/si-oscillator-boxplot.png", dpi=600)
+plt.savefig(BASE_DIR / "si-oscillator-boxplot.png", dpi=600)
 plt.show()
