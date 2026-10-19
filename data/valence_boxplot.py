@@ -233,5 +233,5 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 # SAVE
 # ===============================================================================================================
 
-plt.savefig("valence_boxplot.png", dpi=600)
+plt.savefig("valence-boxplot.png", dpi=600)
 plt.show()
