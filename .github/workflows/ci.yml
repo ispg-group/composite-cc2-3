@@ -37,6 +37,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Make Fig. 1 - Valence boxplot
+        run: |
+          uv run data/valence_boxplot.py
+          ls data/valence-boxplot.png
+
       - name: Make Fig. 2 - Scalability plot
         run: |
           uv run wall_time_benchmark/scalability_plot.py
