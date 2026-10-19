@@ -36,7 +36,7 @@ plt.rcParams['legend.fontsize'] = 18    # legends
 # ==============================================================================================
 
 BASE_DIR = Path(__file__).parent
-data_file = BASE_DIR / "all_cc3_avtz_data.out"
+data_file = BASE_DIR / "all_cc3_avtz_data_degen_corrected.out"
 df = pd.read_csv(data_file, sep=r"\s+")
 
 # ==============================================================================================

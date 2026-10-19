@@ -29,6 +29,13 @@ FILES = {
     "cc3_avtz": "all_cc3_avtz_data.out",   # reference
 }
 
+DEGENERACY = {
+    "bf": 2,
+    "carbon_dimer": 2,
+    "carbon_trimer": 2,
+    "hydrogen_chloride": 2,
+}
+
 # ===================================================================================================
 # LOAD DATA AND ALIGN BY MOLECULE
 # ===================================================================================================
@@ -37,6 +44,16 @@ data = {
     key: pd.read_csv(BASE_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True) 
     for key, fname in FILES.items()
 }
+
+#Apply degeneracy correction to osccilator strengths in all datasets
+
+for key, df in data.items():
+    for mol, factor in DEGENERACY.items():
+        mask = df["MOLECULE"] == mol
+        df.loc[mask, "OSCILLATOR"] *= factor
+
+    corrected_fname = BASE_DIR / FILES[key].replace(".out", "_degen_corrected.out")
+    df.to_csv(corrected_fname, sep=" ", index=False)
 
 # ====================================================================================================
 # OPTIONAL: SET GLOBAL FONT AS HELVETICA
@@ -192,6 +209,18 @@ ax[1].set_xticks([pos for _, pos, _ in groups])
 ax[1].set_xticklabels(group_labels)
 
 # ===============================================================================================================
+# PRINT MEDIAN VALUES FOR EACH METHOD
+# ===============================================================================================================
+
+print("\n{:<12} {:>20} {:>25}".format("Method", "Median ΔE (eV)", "Median Δf/f_CC3 (%)"))
+print("-" * 60)
+for (key, _, _), label in zip(groups, group_labels):
+    median_energy = data[key]["Relative_Excitation"].median()
+    median_osc    = data[key]["Normalised_Osc"].median()
+    print(f"{label:<12} {median_energy:>20.4f} {median_osc:>25.4f}")
+print()
+
+# ===============================================================================================================
 # CHECK GLOBAL FONT
 # ===============================================================================================================
 
@@ -204,5 +233,5 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 # SAVE
 # ===============================================================================================================
 
-plt.savefig("data/valence-boxplot.png", dpi=600)
+plt.savefig("valence_boxplot.png", dpi=600)
 plt.show()

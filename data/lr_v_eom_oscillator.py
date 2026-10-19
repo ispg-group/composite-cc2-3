@@ -20,14 +20,14 @@ from matplotlib.colors import to_rgba
 # =============================================================================================
 
 datasets = {
-    "CC2": {"file": "data/cc2-eom-v-lr.out", "position": 0.5, "color": to_rgba('#440154')},
-    "CC3": {"file": "data/cc3-eom-v-lr.out", "position": 1.0, "color": to_rgba('#2a788e')},
+    "CC2": {"file": "cc2-eom-v-lr.out", "position": 0.5, "color": to_rgba('#440154')},
+    "CC3": {"file": "cc3-eom-v-lr.out", "position": 1.0, "color": to_rgba('#2a788e')},
 }
 
 for name, d in datasets.items():
-    eom, lr = np.loadtxt(d["file"], skiprows=1, unpack=True)
-    d["EOM"] = eom
-    d["LR"] = lr
+    eom, lr = np.loadtxt(d["file"], skiprows=1, usecols=(1, 2), unpack=True)
+    d["f_EOM"] = eom
+    d["f_LR"] = lr
     d["relative_error"] = 100 * (eom - lr) / lr
 
 
@@ -61,7 +61,7 @@ def find_outliers(values, eom, lr):
     return values[mask], eom[mask], lr[mask]
  
 out_vals, out_eom, out_lr = find_outliers(
-    datasets["CC3"]["relative_error"], datasets["CC3"]["EOM"], datasets["CC3"]["LR"]
+    datasets["CC3"]["relative_error"], datasets["CC3"]["f_EOM"], datasets["CC3"]["f_LR"]
 )
 for val, eom, lr in zip(out_vals, out_eom, out_lr):
     print(f"Relative error = {val:.4f}, EOM = {eom:.6f}, LR = {lr:.6f}")
@@ -104,6 +104,8 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 # SAVE
 # ================================================================================================
 
-plt.savefig("data/normalised-lr-v-eom.png", dpi=600)
+plt.savefig("normalised-lr-v-eom.png", dpi=600)
 plt.show()
+
+
 

@@ -22,11 +22,11 @@ from matplotlib.colors import to_rgba
 BASE_DIR = Path(__file__).parent
 
 FILES = {
-    "cc2_svpd": "all_cc2_svpd_data.out",
-    "cc3_svpd": "all_cc3_svpd_data.out",
-    "cc2_avtz": "all_cc2_avtz_data.out",
-    "eom-ccsd": "all_eom_ccsd_avtz_data.out",
-    "cc3_avtz": "all_cc3_avtz_data.out",   # reference
+    "cc2_svpd": "all_cc2_svpd_data_degen_corrected.out",
+    "cc3_svpd": "all_cc3_svpd_data_degen_corrected.out",
+    "cc2_avtz": "all_cc2_avtz_data_degen_corrected.out",
+    "eom-ccsd": "all_eom_ccsd_avtz_data_degen_corrected.out",
+    "cc3_avtz": "all_cc3_avtz_data_degen_corrected.out",   # reference
 }
 
 
