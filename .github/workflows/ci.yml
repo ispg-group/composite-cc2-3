@@ -37,6 +37,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Make Fig. 1 - Valence boxplot
+        run: |
+          uv run data/valence_boxplot.py
+          ls data/valence-boxplot.png
+
       - name: Make Fig. 2 - Scalability plot
         run: |
           uv run wall_time_benchmark/scalability_plot.py
@@ -57,6 +62,10 @@ jobs:
           uv run data/lr_v_eom_oscillator.py
           ls data/normalised-lr-v-eom.png
 
+      - name: Make Fig. 3 - Small basis set effect
+        run: |
+          uv run wall_time_benchmark/small_basis_effect.py
+          ls wall_time_benchmark/small_basis_accuracy_v_time.png
 
       # Check that there are no extra files
       # and that no existing files have been modified
