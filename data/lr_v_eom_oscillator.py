@@ -20,8 +20,8 @@ from matplotlib.colors import to_rgba
 # =============================================================================================
 
 datasets = {
-    "CC2": {"file": "cc2-eom-v-lr.out", "position": 0.5, "color": to_rgba('#440154')},
-    "CC3": {"file": "cc3-eom-v-lr.out", "position": 1.0, "color": to_rgba('#2a788e')},
+    "CC2": {"file": "data/cc2-eom-v-lr.out", "position": 0.5, "color": to_rgba('#440154')},
+    "CC3": {"file": "data/cc3-eom-v-lr.out", "position": 1.0, "color": to_rgba('#2a788e')},
 }
 
 for name, d in datasets.items():
@@ -104,7 +104,7 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 # SAVE
 # ================================================================================================
 
-plt.savefig("normalised-lr-v-eom.png", dpi=600)
+plt.savefig("data/normalised-lr-v-eom.png", dpi=600)
 plt.show()
 
 
