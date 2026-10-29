@@ -27,6 +27,7 @@ FILES = {
     "cc2_avtz": "all_cc2_avtz_data_degen_corrected.out",
     "eom_ccsd": "all_eom_ccsd_avtz_data_degen_corrected.out",
     "cc3_avtz": "all_cc3_avtz_data_degen_corrected.out",   # reference
+    "composite": "cc2_3_composite.out", # pre-computed using the compute_composite.py script
 }
 
 # ===================================================================================================
@@ -58,27 +59,6 @@ plt.rcParams["mathtext.fontset"] = "custom"
 plt.rcParams["mathtext.rm"] = "Helvetica"
 plt.rcParams["mathtext.it"] = "Helvetica:italic"
 plt.rcParams["mathtext.bf"] = "Helvetica:bold"
-
-# ====================================================================================================
-#  CALCULATE CC2/3 EXCITATION ENERGIES AND OSCILLATOR STRENGTHS
-# ====================================================================================================
-
-composite = pd.DataFrame()
-composite["MOLECULE"] = data["cc2_avtz"]["MOLECULE"]
-
-composite["ENERGY(eV)"] = (
-    data["cc2_avtz"]["ENERGY(eV)"]
-    + (data["cc3_svpd"]["ENERGY(eV)"] - data["cc2_svpd"]["ENERGY(eV)"])
-)
-
-f_ratio = data["cc3_svpd"]["OSCILLATOR"] / data["cc2_svpd"]["OSCILLATOR"]
-composite["OSCILLATOR"] = (data["cc2_avtz"]["OSCILLATOR"] * f_ratio).fillna(0)
-
-composite_file = BASE_DIR / "cc2_3_data.out"
-composite.to_csv(composite_file, sep=" ", index=False)
-print("Composite file saved to:", composite_file)
-
-data["composite"]=composite
 
 # ======================================================================================================
 # RELATIVE EXCITATION ENERGY AND NORMALISED OSCILLATOR STRENGTH VS CC3 REF
