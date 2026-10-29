@@ -106,6 +106,3 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 
 plt.savefig("data/normalised-lr-v-eom.png", dpi=600)
 plt.show()
-
-
-

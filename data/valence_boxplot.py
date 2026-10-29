@@ -22,18 +22,11 @@ from matplotlib.colors import to_rgba
 BASE_DIR = Path(__file__).parent
 
 FILES = {
-    "cc2_svpd": "all_cc2_svpd_data.out",
-    "cc3_svpd": "all_cc3_svpd_data.out",
-    "cc2_avtz": "all_cc2_avtz_data.out",
-    "eom_ccsd": "all_eom_ccsd_avtz_data.out",
-    "cc3_avtz": "all_cc3_avtz_data.out",   # reference
-}
-
-DEGENERACY = {
-    "bf": 2,
-    "carbon_dimer": 2,
-    "carbon_trimer": 2,
-    "hydrogen_chloride": 2,
+    "cc2_svpd": "all_cc2_svpd_data_degen_corrected.out",
+    "cc3_svpd": "all_cc3_svpd_data_degen_corrected.out",
+    "cc2_avtz": "all_cc2_avtz_data_degen_corrected.out",
+    "eom_ccsd": "all_eom_ccsd_avtz_data_degen_corrected.out",
+    "cc3_avtz": "all_cc3_avtz_data_degen_corrected.out",   # reference
 }
 
 # ===================================================================================================
@@ -44,16 +37,6 @@ data = {
     key: pd.read_csv(BASE_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True) 
     for key, fname in FILES.items()
 }
-
-#Apply degeneracy correction to osccilator strengths in all datasets
-
-for key, df in data.items():
-    for mol, factor in DEGENERACY.items():
-        mask = df["MOLECULE"] == mol
-        df.loc[mask, "OSCILLATOR"] *= factor
-
-    corrected_fname = BASE_DIR / FILES[key].replace(".out", "_degen_corrected.out")
-    df.to_csv(corrected_fname, sep=" ", index=False)
 
 # ====================================================================================================
 # OPTIONAL: SET GLOBAL FONT AS HELVETICA
