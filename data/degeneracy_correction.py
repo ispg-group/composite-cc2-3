@@ -32,7 +32,7 @@ DEGENERACY = {
     ("hydrogen_chloride", "S1"): 2,
 }
 
-for key, fname in FILES.values():
+for fname in FILES.values():
     df = pd.read_csv(RAW_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True)
 
     for (mol, state), factor in DEGENERACY.items():
