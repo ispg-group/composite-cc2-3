@@ -19,10 +19,11 @@ from matplotlib.colors import to_rgba
 # =============================================================================================
 # LOAD DATA AND SET FILE INDEXING
 # =============================================================================================
+BASE_DIR = Path(__file__).parent
 
 datasets = {
-    "CC2": {"file": "data/cc2-eom-v-lr.out", "position": 0.5, "color": to_rgba('#440154')},
-    "CC3": {"file": "data/cc3-eom-v-lr.out", "position": 1.0, "color": to_rgba('#2a788e')},
+    "CC2": {"file": BASE_DIR / "cc2-eom-v-lr.out", "position": 0.5, "color": to_rgba('#440154')},
+    "CC3": {"file": BASE_DIR / "cc3-eom-v-lr.out", "position": 1.0, "color": to_rgba('#2a788e')},
 }
 
 for name, d in datasets.items():
@@ -54,14 +55,12 @@ plt.rcParams['legend.fontsize'] = 16    # legends
 # DEFINE OUTLIERS
 # =============================================================================================
 
-def find_outliers(values, eom, lr, molecules=None):
+def find_outliers(values, eom, lr, molecules):
     q1, q3 = np.percentile(values, [25, 75])
     iqr = q3 - q1
     lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
     mask = (values < lower) | (values > upper)
-    if molecules is not None:
-        return values[mask], eom[mask], lr[mask], molecules[mask]
-    return values[mask], eom[mask], lr[mask], None
+    return values[mask], eom[mask], lr[mask], molecules[mask]
 
 for method in ["CC2", "CC3"]:
     d = datasets[method]
