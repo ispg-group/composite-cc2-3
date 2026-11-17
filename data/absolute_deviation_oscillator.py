@@ -35,10 +35,18 @@ FILES = {
 # LOAD AND ALIGN ALL DATA BY MOLECULE
 # ===============================================================================================
 
-data = {
-    key: pd.read_csv(BASE_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True)
-    for key, fname in FILES.items()
-}
+KEYS = ["MOLECULE", "STATE"]
+
+def load(fname):
+    df = pd.read_csv(BASE_DIR / fname, sep=r"\s+")
+    dups = df[df.duplicated(KEYS, keep=False)]
+    if not dups.empty:
+        raise ValueError(f"{fname}: duplicate MOLECULE/STATE rows:\n{dups[KEYS].to_string(index=False)}")
+    return df.set_index(KEYS).sort_index()
+
+data = {key: load(fname) for key, fname in FILES.items()}
+
+cc3_ref = data["cc3_avtz"]
 
 # ===============================================================================================
 # OPTIONAL: SET HELVETICA AS GLOBAL FONT
@@ -65,11 +73,17 @@ plt.rcParams["mathtext.bf"] = "Helvetica:bold"
 # ABSOLUTE OSCILLATOR STRENGTHS VS CC3/AVTZ REFERENCE (DEVIATION = METHOD VALUE - REFERENCE VALUE)
 # =================================================================================================
 
-cc3_ref = data["cc3_avtz"]
-
 for key, df in data.items():
-    if key != "cc3_avtz":
-        df["Relative_Oscillator"] = df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]
+    if key == "cc3_avtz":
+        continue
+
+    mismatch = df.index.symmetric_difference(cc3_ref.index)
+    if len(mismatch):
+        raise ValueError(f"{key} and cc3_avtz don't contain the same (MOLECULE, STATE) pairs: {list(mismatch)}")
+    
+    df["Relative_Oscillator"] = df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]
+
+data = {key: df.reset_index() for key, df in data.items()}
 
 # =================================================================================================
 # DEFINE FUNCTION FOR IDENTIFYING OUTLIERS FOR EACH METHOD

@@ -34,10 +34,18 @@ FILES = {
 # LOAD DATA AND ALIGN BY MOLECULE
 # ===================================================================================================
 
-data = {
-    key: pd.read_csv(BASE_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True) 
-    for key, fname in FILES.items()
-}
+KEYS = ["MOLECULE", "STATE"]
+
+def load(fname):
+    df = pd.read_csv(BASE_DIR / fname, sep=r"\s+")
+    dups = df[df.duplicated(KEYS, keep=False)]
+    if not dups.empty:
+        raise ValueError(f"{fname}: duplicate MOLECULE/STATE rows:\n{dups[KEYS].to_string(index=False)}")
+    return df.set_index(KEYS).sort_index()
+
+data = {key: load(fname) for key, fname in FILES.items()}
+
+cc3_ref = data["cc3_avtz"]
 
 # ====================================================================================================
 # OPTIONAL: SET GLOBAL FONT AS HELVETICA
@@ -64,12 +72,18 @@ plt.rcParams["mathtext.bf"] = "Helvetica:bold"
 # RELATIVE EXCITATION ENERGY AND NORMALISED OSCILLATOR STRENGTH VS CC3 REF
 # ======================================================================================================
 
-cc3_ref = data["cc3_avtz"]
-
 for key, df in data.items():
-    if key != "cc3_avtz":
-        df["Relative_Excitation"] = df["ENERGY(eV)"] - cc3_ref["ENERGY(eV)"]
-        df["Normalised_Osc"] = 100 * (df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]) / cc3_ref["OSCILLATOR"]
+    if key == "cc3_avtz":
+        continue
+
+    mismatch = df.index.symmetric_difference(cc3_ref.index)
+    if len(mismatch):
+        raise ValueError(f"{key} and cc3_avtz don't contain the same (MOLECULE, STATE) pairs: {list(mismatch)}")
+
+    df["Relative_Excitation"] = df["ENERGY(eV)"] - cc3_ref["ENERGY(eV)"]
+    df["Normalised_Osc"] = 100 * (df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]) / cc3_ref["OSCILLATOR"]
+
+data = {key: df.reset_index() for key, df in data.items()}
         
 # ======================================================================================================
 # DEFINE FUNCTION FOR IDENTIFYING OUTLIERS FOR EACH METHOD
@@ -95,7 +109,7 @@ def find_outliers(method, column):
             print(outliers[column].to_string(index=False))
         
 for method, value in data.items():
-    if method !="cc3":
+    if method !="cc3_avtz":
         if "Relative_Excitation" in value.columns:
             find_outliers(method, "Relative_Excitation")
         if "Normalised_Osc" in value.columns:
@@ -124,6 +138,8 @@ plt.subplots_adjust(left=0.2, right=0.95, top=0.95, bottom=0.1, hspace=0.04)
 # =============================================================================================================
 # PLOT RELATIVE EXCITATION FOR EACH METHOD
 # =============================================================================================================
+
+print(key, data[key].columns.tolist())
 
 for key, pos, color in groups:
     ax[0].boxplot(
@@ -196,5 +212,5 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 # SAVE
 # ===============================================================================================================
 
-plt.savefig("data/valence-boxplot.png", dpi=600)
+plt.savefig(BASE_DIR / "valence-boxplot.png", dpi=600)
 plt.show()
