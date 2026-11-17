@@ -1,12 +1,14 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
+#     "numpy~=2.2",
 #     "pandas~=2.3",
 # ]
 # ///
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 # ==============================================================================================
@@ -14,21 +16,48 @@ import pandas as pd
 # ==============================================================================================
 
 BASE_DIR = Path(__file__).parent
+KEYS = ["MOLECULE", "STATE"]
+COLS = KEYS + ["ENERGY(eV)", "OSCILLATOR"]
 
-cc2_avtz = pd.read_csv(BASE_DIR / "all_cc2_avtz_data_degen_corrected.out", sep=r"\s+")
-cc3_svpd = pd.read_csv(BASE_DIR / "all_cc3_svpd_data_degen_corrected.out", sep=r"\s+")
-cc2_svpd = pd.read_csv(BASE_DIR / "all_cc2_svpd_data_degen_corrected.out", sep=r"\s+")
+def load(tag):
+    """Read one method's data and give its value columns a unique name"""
+    df = pd.read_csv(BASE_DIR / f"all_{tag}_data_degen_corrected.out", sep=r"\s+", usecols=COLS)
+    return df.rename(columns={"ENERGY(eV)": f"E_{tag}", "OSCILLATOR": f"f_{tag}"})
 
-composite = pd.DataFrame()
-composite["MOLECULE"] = cc2_avtz["MOLECULE"]
+cc2_avtz = load("cc2_avtz")
+cc3_svpd = load("cc3_svpd")
+cc2_svpd = load("cc2_svpd")
 
-composite["ENERGY(eV)"] = (
-    cc2_avtz["ENERGY(eV)"]
-    + (cc3_svpd["ENERGY(eV)"] - cc2_svpd["ENERGY(eV)"])
+# Join on (MOLECULE, STATE). validate= raises if a pair appears twice in any file
+merged = (
+    cc2_avtz
+    .merge(cc3_svpd, on=KEYS, how="inner", validate="one_to_one")
+    .merge(cc2_svpd, on=KEYS, how="inner", validate="one_to_one")
 )
 
-f_ratio = cc3_svpd["OSCILLATOR"] / cc2_svpd["OSCILLATOR"]
-composite["OSCILLATOR"] = (cc2_avtz["OSCILLATOR"] * f_ratio).fillna(0)
+# Stop if any (MOLECULE, STATE) pair is missing from one of the files
+all_keys = pd.concat([df[KEYS] for df in (cc2_avtz, cc3_svpd, cc2_svpd)]).drop_duplicates()
+unmatched = (
+    all_keys.merge(merged[KEYS], on=KEYS, how="left", indicator=True)
+    .query('_merge == "left_only"')[KEYS]
+)
+
+if not unmatched.empty:
+    raise ValueError(
+        "These (MOLECULE, STATE) pairs are not present in all three files:\n"
+        f"{unmatched.to_string(index=False)}"
+    )
+
+composite = merged[KEYS].copy()
+
+composite["ENERGY(eV)"] = (merged["E_cc2_avtz"] + (merged["E_cc3_svpd"] - merged["E_cc2_svpd"]))
+
+f_ratio = merged["f_cc3_svpd"] / merged["f_cc2_svpd"]
+composite["OSCILLATOR"] = (
+    (merged["f_cc2_avtz"] * f_ratio)
+    .replace([np.inf, -np.inf], np.nan)
+    .fillna(0)
+)
 
 composite.to_csv(BASE_DIR / "cc2_3_composite.out", sep=" ", index=False)
-print("Composite file written to cc2_3_composite.out")
+print("Composite file written to cc2_3_composite.out ({len(composite)}) states")
