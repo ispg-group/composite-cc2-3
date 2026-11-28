@@ -22,11 +22,12 @@ from matplotlib.colors import to_rgba
 BASE_DIR = Path(__file__).parent
 
 FILES = {
-    "cc2_svpd": "all_cc2_svpd_data.out",
-    "cc3_svpd": "all_cc3_svpd_data.out",
-    "cc2_avtz": "all_cc2_avtz_data.out",
-    "eom-ccsd": "all_eom_ccsd_avtz_data.out",
-    "cc3_avtz": "all_cc3_avtz_data.out",   # reference
+    "cc2_svpd": "all_cc2_svpd_data_degen_corrected.out",
+    "cc3_svpd": "all_cc3_svpd_data_degen_corrected.out",
+    "cc2_avtz": "all_cc2_avtz_data_degen_corrected.out",
+    "eom-ccsd": "all_eom_ccsd_avtz_data_degen_corrected.out",
+    "cc3_avtz": "all_cc3_avtz_data_degen_corrected.out",   # reference
+    "composite": "cc2_3_composite.out", #pre-computed using the compute_composite.py script
 }
 
 
@@ -34,10 +35,18 @@ FILES = {
 # LOAD AND ALIGN ALL DATA BY MOLECULE
 # ===============================================================================================
 
-data = {
-    key: pd.read_csv(BASE_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True)
-    for key, fname in FILES.items()
-}
+KEYS = ["MOLECULE", "STATE"]
+
+def load(fname):
+    df = pd.read_csv(BASE_DIR / fname, sep=r"\s+")
+    dups = df[df.duplicated(KEYS, keep=False)]
+    if not dups.empty:
+        raise ValueError(f"{fname}: duplicate MOLECULE/STATE rows:\n{dups[KEYS].to_string(index=False)}")
+    return df.set_index(KEYS).sort_index()
+
+data = {key: load(fname) for key, fname in FILES.items()}
+
+cc3_ref = data["cc3_avtz"]
 
 # ===============================================================================================
 # OPTIONAL: SET HELVETICA AS GLOBAL FONT
@@ -60,36 +69,21 @@ plt.rcParams["mathtext.rm"] = "Helvetica"
 plt.rcParams["mathtext.it"] = "Helvetica:italic"
 plt.rcParams["mathtext.bf"] = "Helvetica:bold"
 
-# ===============================================================================================
-#  CALCULATE CC2/3 EXCITATION ENERGIES AND OSCILLATOR STRENGTHS
-# ===============================================================================================
-
-composite = pd.DataFrame()
-composite["MOLECULE"] = data["cc2_avtz"]["MOLECULE"]
-
-composite["ENERGY(eV)"] = (
-    data["cc2_avtz"]["ENERGY(eV)"]
-    + (data["cc3_svpd"]["ENERGY(eV)"] - data["cc2_svpd"]["ENERGY(eV)"])
-)
-
-f_ratio = data["cc3_svpd"]["OSCILLATOR"] / data["cc2_svpd"]["OSCILLATOR"]
-composite["OSCILLATOR"] = (data["cc2_avtz"]["OSCILLATOR"] * f_ratio).fillna(0)
-
-composite_file = BASE_DIR / "cc2_3_composite.out"
-composite.to_csv(composite_file, index=False)
-print("Composite file saved to:", composite_file)
-
-data["composite"]=composite
-
 # =================================================================================================
 # ABSOLUTE OSCILLATOR STRENGTHS VS CC3/AVTZ REFERENCE (DEVIATION = METHOD VALUE - REFERENCE VALUE)
 # =================================================================================================
 
-cc3_ref = data["cc3_avtz"]
-
 for key, df in data.items():
-    if key != "cc3_avtz":
-        df["Relative_Oscillator"] = df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]
+    if key == "cc3_avtz":
+        continue
+
+    mismatch = df.index.symmetric_difference(cc3_ref.index)
+    if len(mismatch):
+        raise ValueError(f"{key} and cc3_avtz don't contain the same (MOLECULE, STATE) pairs: {list(mismatch)}")
+    
+    df["Relative_Oscillator"] = df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]
+
+data = {key: df.reset_index() for key, df in data.items()}
 
 # =================================================================================================
 # DEFINE FUNCTION FOR IDENTIFYING OUTLIERS FOR EACH METHOD

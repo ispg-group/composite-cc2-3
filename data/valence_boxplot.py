@@ -22,21 +22,30 @@ from matplotlib.colors import to_rgba
 BASE_DIR = Path(__file__).parent
 
 FILES = {
-    "cc2_svpd": "all_cc2_svpd_data.out",
-    "cc3_svpd": "all_cc3_svpd_data.out",
-    "cc2_avtz": "all_cc2_avtz_data.out",
-    "eom_ccsd": "all_eom_ccsd_avtz_data.out",
-    "cc3_avtz": "all_cc3_avtz_data.out",   # reference
+    "cc2_svpd": "all_cc2_svpd_data_degen_corrected.out",
+    "cc3_svpd": "all_cc3_svpd_data_degen_corrected.out",
+    "cc2_avtz": "all_cc2_avtz_data_degen_corrected.out",
+    "eom_ccsd": "all_eom_ccsd_avtz_data_degen_corrected.out",
+    "cc3_avtz": "all_cc3_avtz_data_degen_corrected.out",   # reference
+    "composite": "cc2_3_composite.out", # pre-computed using the compute_composite.py script
 }
 
 # ===================================================================================================
 # LOAD DATA AND ALIGN BY MOLECULE
 # ===================================================================================================
 
-data = {
-    key: pd.read_csv(BASE_DIR / fname, sep=r"\s+").sort_values("MOLECULE").reset_index(drop=True) 
-    for key, fname in FILES.items()
-}
+KEYS = ["MOLECULE", "STATE"]
+
+def load(fname):
+    df = pd.read_csv(BASE_DIR / fname, sep=r"\s+")
+    dups = df[df.duplicated(KEYS, keep=False)]
+    if not dups.empty:
+        raise ValueError(f"{fname}: duplicate MOLECULE/STATE rows:\n{dups[KEYS].to_string(index=False)}")
+    return df.set_index(KEYS).sort_index()
+
+data = {key: load(fname) for key, fname in FILES.items()}
+
+cc3_ref = data["cc3_avtz"]
 
 # ====================================================================================================
 # OPTIONAL: SET GLOBAL FONT AS HELVETICA
@@ -59,37 +68,22 @@ plt.rcParams["mathtext.rm"] = "Helvetica"
 plt.rcParams["mathtext.it"] = "Helvetica:italic"
 plt.rcParams["mathtext.bf"] = "Helvetica:bold"
 
-# ====================================================================================================
-#  CALCULATE CC2/3 EXCITATION ENERGIES AND OSCILLATOR STRENGTHS
-# ====================================================================================================
-
-composite = pd.DataFrame()
-composite["MOLECULE"] = data["cc2_avtz"]["MOLECULE"]
-
-composite["ENERGY(eV)"] = (
-    data["cc2_avtz"]["ENERGY(eV)"]
-    + (data["cc3_svpd"]["ENERGY(eV)"] - data["cc2_svpd"]["ENERGY(eV)"])
-)
-
-f_ratio = data["cc3_svpd"]["OSCILLATOR"] / data["cc2_svpd"]["OSCILLATOR"]
-composite["OSCILLATOR"] = (data["cc2_avtz"]["OSCILLATOR"] * f_ratio).fillna(0)
-
-composite_file = BASE_DIR / "valence_cc2_3_composite.out"
-composite.to_csv(composite_file, index=False)
-print("Composite file saved to:", composite_file)
-
-data["composite"]=composite
-
 # ======================================================================================================
 # RELATIVE EXCITATION ENERGY AND NORMALISED OSCILLATOR STRENGTH VS CC3 REF
 # ======================================================================================================
 
-cc3_ref = data["cc3_avtz"]
-
 for key, df in data.items():
-    if key != "cc3_avtz":
-        df["Relative_Excitation"] = df["ENERGY(eV)"] - cc3_ref["ENERGY(eV)"]
-        df["Normalised_Osc"] = 100 * (df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]) / cc3_ref["OSCILLATOR"]
+    if key == "cc3_avtz":
+        continue
+
+    mismatch = df.index.symmetric_difference(cc3_ref.index)
+    if len(mismatch):
+        raise ValueError(f"{key} and cc3_avtz don't contain the same (MOLECULE, STATE) pairs: {list(mismatch)}")
+
+    df["Relative_Excitation"] = df["ENERGY(eV)"] - cc3_ref["ENERGY(eV)"]
+    df["Normalised_Osc"] = 100 * (df["OSCILLATOR"] - cc3_ref["OSCILLATOR"]) / cc3_ref["OSCILLATOR"]
+
+data = {key: df.reset_index() for key, df in data.items()}
         
 # ======================================================================================================
 # DEFINE FUNCTION FOR IDENTIFYING OUTLIERS FOR EACH METHOD
@@ -115,7 +109,7 @@ def find_outliers(method, column):
             print(outliers[column].to_string(index=False))
         
 for method, value in data.items():
-    if method !="cc3":
+    if method !="cc3_avtz":
         if "Relative_Excitation" in value.columns:
             find_outliers(method, "Relative_Excitation")
         if "Normalised_Osc" in value.columns:
@@ -144,6 +138,8 @@ plt.subplots_adjust(left=0.2, right=0.95, top=0.95, bottom=0.1, hspace=0.04)
 # =============================================================================================================
 # PLOT RELATIVE EXCITATION FOR EACH METHOD
 # =============================================================================================================
+
+print(key, data[key].columns.tolist())
 
 for key, pos, color in groups:
     ax[0].boxplot(
@@ -192,6 +188,18 @@ ax[1].set_xticks([pos for _, pos, _ in groups])
 ax[1].set_xticklabels(group_labels)
 
 # ===============================================================================================================
+# PRINT MEDIAN VALUES FOR EACH METHOD
+# ===============================================================================================================
+
+print("\n{:<12} {:>20} {:>25}".format("Method", "Median ΔE (eV)", "Median Δf/f_CC3 (%)"))
+print("-" * 60)
+for (key, _, _), label in zip(groups, group_labels):
+    median_energy = data[key]["Relative_Excitation"].median()
+    median_osc    = data[key]["Normalised_Osc"].median()
+    print(f"{label:<12} {median_energy:>20.4f} {median_osc:>25.4f}")
+print()
+
+# ===============================================================================================================
 # CHECK GLOBAL FONT
 # ===============================================================================================================
 
@@ -204,5 +212,5 @@ print("Tick label font: ", ax.get_xticklabels()[0].get_fontproperties().get_name
 # SAVE
 # ===============================================================================================================
 
-plt.savefig("data/valence-boxplot.png", dpi=600)
+plt.savefig(BASE_DIR / "valence-boxplot.png", dpi=600)
 plt.show()
