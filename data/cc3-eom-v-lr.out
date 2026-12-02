@@ -1,12 +1,12 @@
-MOLECULE f_EOM f_LR
-carbon_dimer 0.006640902 0.0071
-methanimine 0.002953327 0.003
-formylfluoride 0.001515344 0.0015
-bf 0.467741721 0.47
-hps 0.000495735 0.0005
-hydrogen_chloride 0.054932083 0.055
-carbon_trimer 0.039892249 0.039
-cyanoformaldehyde 0.000507762 0.0005
-h2o2 0.003894823 0.004
-cyclopropene 0.001511931 0.0015
-cyclopropene 0.071657339 0.071
+MOLECULE STATE f_EOM f_LR
+carbon_dimer S1 0.006640902 0.0071
+methanimine S1 0.002953327 0.003
+formylfluoride S1 0.001515344 0.0015
+bf S1 0.467741721 0.47
+hps S1 0.000495735 0.0005
+hydrogen_chloride S1 0.054932083 0.055
+carbon_trimer S1 0.039892249 0.039
+cyanoformaldehyde S1 0.000507762 0.0005
+h2o2 S1 0.003894823 0.004
+cyclopropene S1 0.001511931 0.0015
+cyclopropene S2 0.071657339 0.071
