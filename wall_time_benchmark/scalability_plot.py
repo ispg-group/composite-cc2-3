@@ -28,7 +28,7 @@ BASE_DIR = Path(__file__).parent
 FILES = {
     "cc2-svp": "all_cc2_svp_data.out",
     "cc2": "all_cc2_avdz_data.out",
-    "eom-ccsd": "all_eom_ccsd_avdz_data.out",
+    "eom-ccsd": "all_ccsd_avdz_data.out",
     "cc3-svp": "all_cc3_svp_data.out",
     "cc3": "all_cc3_avdz_data.out",
 }
