@@ -24,13 +24,14 @@ from matplotlib.ticker import MaxNLocator
 # =============================================================================
 
 BASE_DIR = Path(__file__).parent
+DATA_DIR = BASE_DIR.parent / "data"
 
 FILES = {
-    "cc2-svp": "all_cc2_svp_data.out",
-    "cc2": "all_cc2_avdz_data.out",
-    "eom-ccsd": "all_eom_ccsd_avdz_data.out",
-    "cc3-svp": "all_cc3_svp_data.out",
-    "cc3": "all_cc3_avdz_data.out",
+    "cc2-svp": "all_wall_time_cc2_svp_data.txt",
+    "cc2": "all_wall_time_cc2_avdz_data.txt",
+    "eom-ccsd": "all_wall_time_ccsd_avdz_data.txt",
+    "cc3-svp": "all_wall_time_cc3_svp_data.txt",
+    "cc3": "all_wall_time_cc3_avdz_data.txt",
 }
 
 COLORS = {
@@ -78,7 +79,7 @@ rcParams.update({
 data = {}
 
 for key, filename in FILES.items():
-    path = BASE_DIR / filename
+    path = DATA_DIR / filename
 
     if not path.exists():
         sys.exit(f"ERROR: File not found: {path}")
@@ -110,7 +111,7 @@ composite["WALL_TIME(s)"] = (
     + data["cc2-svp"]["WALL_TIME(s)"]
 )
 
-composite_path = BASE_DIR / "cc2_3_data.out"
+composite_path = DATA_DIR / "wall_time_cc2_3_data.txt"
 composite.to_csv(composite_path, sep="\t", index=False)
 
 data["composite"] = composite

@@ -20,14 +20,15 @@ from matplotlib.colors import to_rgba
 # ===================================================================================================
 
 BASE_DIR = Path(__file__).parent
+DATA_DIR = BASE_DIR.parent / "data"
 
 FILES = {
-    "cc2_svpd": "all_cc2_svpd_data_degen_corrected.out",
-    "cc3_svpd": "all_cc3_svpd_data_degen_corrected.out",
-    "cc2_avtz": "all_cc2_avtz_data_degen_corrected.out",
-    "eom_ccsd": "all_eom_ccsd_avtz_data_degen_corrected.out",
-    "cc3_avtz": "all_cc3_avtz_data_degen_corrected.out",   # reference
-    "composite": "cc2_3_composite.out", # pre-computed using the compute_composite.py script
+    "cc2_svpd": "all_valence_cc2_svpd_data_degen_corrected.txt",
+    "cc3_svpd": "all_valence_cc3_svpd_data_degen_corrected.txt",
+    "cc2_avtz": "all_valence_cc2_avtz_data_degen_corrected.txt",
+    "eom_ccsd": "all_valence_ccsd_avtz_data_degen_corrected.txt",
+    "cc3_avtz": "all_valence_cc3_avtz_data_degen_corrected.txt",   # reference
+    "composite": "valence_cc2_3_composite.txt", # pre-computed using the compute_composite.py script
 }
 
 # ===================================================================================================
@@ -37,7 +38,7 @@ FILES = {
 KEYS = ["MOLECULE", "STATE"]
 
 def load(fname):
-    df = pd.read_csv(BASE_DIR / fname, sep=r"\s+")
+    df = pd.read_csv(DATA_DIR / fname, sep=r"\s+")
     dups = df[df.duplicated(KEYS, keep=False)]
     if not dups.empty:
         raise ValueError(f"{fname}: duplicate MOLECULE/STATE rows:\n{dups[KEYS].to_string(index=False)}")
@@ -138,8 +139,6 @@ plt.subplots_adjust(left=0.2, right=0.95, top=0.95, bottom=0.1, hspace=0.04)
 # =============================================================================================================
 # PLOT RELATIVE EXCITATION FOR EACH METHOD
 # =============================================================================================================
-
-print(key, data[key].columns.tolist())
 
 for key, pos, color in groups:
     ax[0].boxplot(
