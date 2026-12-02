@@ -40,15 +40,13 @@ helvetica_path = Path(r"C:\Users\wu24135\AppData\Local\Microsoft\Windows\Fonts\H
 if helvetica_path.exists():
     helvetica_font = fm.FontProperties(fname=helvetica_path, size=13)
     rcParams['font.family'] = helvetica_font.get_name()
+    plt.rcParams['mathtext.fontset'] = 'custom'
+    plt.rcParams['mathtext.rm'] = 'Helvetica'
+    plt.rcParams['mathtext.it'] = 'Helvetica:italic'
+    plt.rcParams['mathtext.bf'] = 'Helvetica:bold'
 else:
     print(f"Helvetica font not found at {helvetica_path}. Skipping font setup. Update with the font path in your system.")
 plt.rcParams['font.size'] = 14
-
-plt.rcParams['mathtext.fontset'] = 'custom'
-
-plt.rcParams['mathtext.rm'] = 'Helvetica'
-plt.rcParams['mathtext.it'] = 'Helvetica:italic'
-plt.rcParams['mathtext.bf'] = 'Helvetica:bold'
 
 
 # ====================================================================================================
@@ -59,9 +57,17 @@ data = {}
 
 for label, filename in FILES.items():
     file_path = BASE_DIR / filename
-    if not file_path.exists:
+    if not file_path.exists():
         sys.exit(f"File not found: {file_path}")
     data[label] = pd.read_csv(file_path, sep=r'\s+')
+
+# All files are combined row by row, so they must have one row per basis set,
+# and the small-basis CC2 and CC3 rows must be for the same basis sets.
+for label, df in data.items():
+    if len(df) != len(BASIS):
+        sys.exit(f"{FILES[label]} has {len(df)} rows, expected {len(BASIS)} (one per basis set)")
+if not data["cc2"]["Basis"].equals(data["cc3"]["Basis"]):
+    sys.exit(f"Basis sets in {FILES['cc2']} and {FILES['cc3']} do not match row by row")
 
 
 # =====================================================================================================
@@ -96,10 +102,9 @@ data["composite"] = calculated_comp
 
 ref = data["cc3-ref"]
 
-for key, df in data.items():
-    if key != "cc3-ref" and key != "wall-time":
-        df["Relative_Excitation"] = df["Energy(eV)"] - ref["Energy(eV)"]
-        df["Relative_Oscillator"] = ((df["Oscillator"] - ref["Oscillator"]) * 1e5)
+composite = data["composite"]
+composite["Relative_Excitation"] = composite["Energy(eV)"] - ref["Energy(eV)"]
+composite["Relative_Oscillator"] = (composite["Oscillator"] - ref["Oscillator"]) * 1e5
 
 # ======================================================================================================
 # CONFIGURE PLOT LAYOUT
@@ -205,5 +210,5 @@ align_zero(ax_bottom, ax_right)
 # SAVE
 # ==============================================================================================================
 
-plt.savefig("wall_time_benchmark/small_basis_accuracy_v_time.png", dpi=600, bbox_inches='tight')
+plt.savefig(BASE_DIR / "small_basis_accuracy_v_time.png", dpi=600, bbox_inches='tight')
 plt.show()
