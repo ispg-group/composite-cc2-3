@@ -261,9 +261,9 @@ for key in PLOT_METHODS:
 
 ax_top.set_ylabel("Excitation energy (eV)")
 ax_top.text(
-    0.98, 0.02, "A",
+    0.08, 0.87, "A",
     transform=ax_top.transAxes,
-    fontsize=18,
+    fontsize=25,
     fontweight="bold",
     ha="right",
     va="bottom",
@@ -291,10 +291,11 @@ for x in data["cc2"]["WATER"]:
 
 ax_bottom.set_ylabel(r"Oscillator strength ($\times10^{-4}$)")
 ax_bottom.set_xlabel("Number of water molecules")
+ax_bottom.set_ylim(top=3)
 ax_bottom.text(
-    0.98, 0.90, "B",
+    0.08, 0.87, "B",
     transform=ax_bottom.transAxes,
-    fontsize=18,
+    fontsize=25,
     fontweight="bold",
     ha="right",
     va="bottom",
@@ -337,9 +338,9 @@ ax_right.yaxis.tick_right()
 ax_right.yaxis.set_label_position("right")
 
 ax_right.text(
-    0.07, 0.95, "C",
+    0.08, 0.94, "C",
     transform=ax_right.transAxes,
-    fontsize=18,
+    fontsize=25,
     fontweight="bold",
     ha="right",
     va="bottom",

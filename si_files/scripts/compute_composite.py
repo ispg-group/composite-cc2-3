@@ -22,7 +22,7 @@ COLS = KEYS + ["ENERGY(eV)", "OSCILLATOR"]
 
 def load(tag):
     """Read one method's data and give its value columns a unique name"""
-    df = pd.read_csv(DATA_DIR / f"all_valence_{tag}_data_degen_corrected.txt", sep=r"\s+", usecols=COLS)
+    df = pd.read_csv(DATA_DIR / f"all_valence_{tag}_data.txt", sep=r"\s+", usecols=COLS)
     return df.rename(columns={"ENERGY(eV)": f"E_{tag}", "OSCILLATOR": f"f_{tag}"})
 
 cc2_avtz = load("cc2_avtz")
@@ -60,6 +60,6 @@ composite["OSCILLATOR"] = (
     .fillna(0)
 )
 
-out_path = DATA_DIR / "valence_cc2_3_composite.txt"
+out_path = DATA_DIR / "valence_cc2_3_data.txt"
 composite.to_csv(out_path, sep=" ", index=False)
 print(f"Composite file written to {out_path} ({len(composite)} states)")

@@ -23,12 +23,12 @@ BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR.parent / "data"
 
 FILES = {
-    "cc2_svpd": "all_valence_cc2_svpd_data_degen_corrected.txt",
-    "cc3_svpd": "all_valence_cc3_svpd_data_degen_corrected.txt",
-    "cc2_avtz": "all_valence_cc2_avtz_data_degen_corrected.txt",
-    "eom_ccsd": "all_valence_ccsd_avtz_data_degen_corrected.txt",
-    "cc3_avtz": "all_valence_cc3_avtz_data_degen_corrected.txt",   # reference
-    "composite": "valence_cc2_3_composite.txt", # pre-computed using the compute_composite.py script
+    "cc2_svpd": "all_valence_cc2_svpd_data.txt",
+    "cc3_svpd": "all_valence_cc3_svpd_data.txt",
+    "cc2_avtz": "all_valence_cc2_avtz_data.txt",
+    "eom_ccsd": "all_valence_ccsd_avtz_data.txt",
+    "cc3_avtz": "all_valence_cc3_avtz_data.txt",   # reference
+    "composite": "valence_cc2_3_data.txt", # pre-computed using the compute_composite.py script
 }
 
 # ===================================================================================================
