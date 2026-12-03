@@ -21,12 +21,13 @@ from matplotlib import rcParams
 # =================================================================================================
 
 BASE_DIR = Path(__file__).parent
+DATA_DIR = BASE_DIR.parent / "data"
 
 FILES = {
-    "cc2": "cc2_basis_set_data.out",
-    "cc2-large": "cc2_large_basis_data.out",
-    "cc3": "cc3_basis_set_data.out",
-    "cc3-ref": "cc3_reference.out",
+    "cc2": "small_basis_cc2_data.txt",
+    "cc2-large": "small_basis_cc2_avdz_data.txt",
+    "cc3": "small_basis_cc3_data.txt",
+    "cc3-ref": "small_basis_cc3_avdz_reference.txt",
 }
 
 BASIS = ("STO-3G", "def2-SV", "def2-SV(P)", "def2-SVP", "def2-SVPD")
@@ -58,8 +59,8 @@ plt.rcParams['mathtext.bf'] = 'Helvetica:bold'
 data = {}
 
 for label, filename in FILES.items():
-    file_path = BASE_DIR / filename
-    if not file_path.exists:
+    file_path = DATA_DIR / filename
+    if not file_path.exists():
         sys.exit(f"File not found: {file_path}")
     data[label] = pd.read_csv(file_path, sep=r'\s+')
 
@@ -86,7 +87,7 @@ calculated_comp["Wall_Time(s)"] = (
     + data["cc2"]["Wall_Time(s)"]
 )
 
-calculated_comp.to_csv(BASE_DIR / "cc2_3_basis_data.out", sep="\t", index=False)
+calculated_comp.to_csv(DATA_DIR / "small_basis_cc2_3_data.txt", sep="\t", index=False)
 
 data["composite"] = calculated_comp
 
@@ -205,5 +206,5 @@ align_zero(ax_bottom, ax_right)
 # SAVE
 # ==============================================================================================================
 
-plt.savefig("wall_time_benchmark/small_basis_accuracy_v_time.png", dpi=600, bbox_inches='tight')
+plt.savefig(BASE_DIR / "small_basis_accuracy_v_time.png", dpi=600, bbox_inches='tight')
 plt.show()
