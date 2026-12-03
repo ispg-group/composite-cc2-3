@@ -58,8 +58,13 @@ PLOT_METHODS = ["cc2", "eom-ccsd", "composite", "cc3"]
 helvetica_path = Path(r"C:\Users\wu24135\AppData\Local\Microsoft\Windows\Fonts\Helvetica_0.ttf")  #update to font location in your system
 
 if helvetica_path.exists():
-    font = fm.FontProperties(fname=helvetica_path)
-    rcParams["font.family"] = font.get_name()
+    fm.fontManager.addfont(helvetica_path)            
+    font_name = fm.FontProperties(fname=helvetica_path).get_name()
+    rcParams["font.family"] = font_name
+    rcParams["mathtext.fontset"] = "custom"          
+    rcParams["mathtext.rm"] = font_name
+    rcParams["mathtext.it"] = f"{font_name}:italic"
+    rcParams["mathtext.bf"] = f"{font_name}:bold"
 else:
     print(f"Helvetica not found: {helvetica_path}")
 
