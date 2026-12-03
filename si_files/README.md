@@ -53,3 +53,6 @@ uv run scripts/compute_composite.py
 or with any Python ≥ 3.10 environment where those packages are installed.
 
 
+## Citation
+
+If you use this data or the CC2/3 approach, please cite the paper above. <!-- TODO: add BibTeX entry once published -->
