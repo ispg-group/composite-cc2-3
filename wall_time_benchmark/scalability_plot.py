@@ -90,25 +90,38 @@ for key, filename in FILES.items():
 # CALCULATE CC2/3 EXCITATION ENERGIES AND OSCILLATOR STRENGTHS
 # =============================================================================
 
-composite = data["cc2"].copy()
+# Combine the methods by water count, not by row position, so that a missing
+# or reordered row in one file cannot silently mix different cluster sizes.
+cc2, cc3_svp, cc2_svp = (
+    data[k].set_index("WATER") for k in ("cc2", "cc3-svp", "cc2-svp")
+)
+if not (cc2.index.equals(cc3_svp.index) and cc2.index.equals(cc2_svp.index)):
+    sys.exit(
+        "ERROR: WATER values differ between "
+        f"{FILES['cc2']}, {FILES['cc3-svp']} and {FILES['cc2-svp']}"
+    )
+
+composite = cc2.copy()
 
 composite["ENERGY(eV)"] = (
-    data["cc2"]["ENERGY(eV)"]
-    + data["cc3-svp"]["ENERGY(eV)"]
-    - data["cc2-svp"]["ENERGY(eV)"]
+    cc2["ENERGY(eV)"]
+    + cc3_svp["ENERGY(eV)"]
+    - cc2_svp["ENERGY(eV)"]
 )
 
 composite["OSCILLATOR"] = (
-    data["cc2"]["OSCILLATOR"]
-    * data["cc3-svp"]["OSCILLATOR"]
-    / data["cc2-svp"]["OSCILLATOR"]
+    cc2["OSCILLATOR"]
+    * cc3_svp["OSCILLATOR"]
+    / cc2_svp["OSCILLATOR"]
 )
 
 composite["WALL_TIME(s)"] = (
-    data["cc2"]["WALL_TIME(s)"]
-    + data["cc3-svp"]["WALL_TIME(s)"]
-    + data["cc2-svp"]["WALL_TIME(s)"]
+    cc2["WALL_TIME(s)"]
+    + cc3_svp["WALL_TIME(s)"]
+    + cc2_svp["WALL_TIME(s)"]
 )
+
+composite = composite.reset_index()
 
 composite_path = BASE_DIR / "cc2_3_data.out"
 composite.to_csv(composite_path, sep="\t", index=False)
