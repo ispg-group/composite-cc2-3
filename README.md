@@ -2,12 +2,12 @@
 
 This repository contains the data and analysis scripts for our assessment of CC2/3, a composite electronic-structure approach for vertical excitation energies and oscillator strengths. 
 
-CC2/3 corrects a small-basis CC3 calculation with a CC2 basis-set correction obtained in a larger basis. We benchmark CC2/3 against CC2, CCSD, and CC3 for 33 singlet transitions across 26 chemically diverse molecules. We also test its accuracy against computational scaling for the vertical S<sub>1</sub>(n\pi\*) transition of *s-trans*-acrolein, microsolvated with up to 8 water molecules.
+CC2/3 corrects a small-basis CC3 calculation with a CC2 basis-set correction obtained in a larger basis. We benchmark CC2/3 against CC2, CCSD, and CC3 for 33 singlet transitions across 26 chemically diverse molecules. We also test its accuracy against computational scaling for the vertical S<sub>1</sub>(nπ\*) transition of *s-trans*-acrolein, microsolvated with up to 8 water molecules.
 
 Our results show that CC2/3 recovers near-CC3 accuracy at a much lower computational cost. This makes it a practical alternative for benchmarking electronic-structure methods for low-lying excited states. The work also identifies where the CC2/3 approach can and cannot be relied on.
 
-> [!IMPORTANT:] 
-> CC2/3 is not implemented in any quantum-chemistry software. A CC2/3 result is obtained by running three separate calculations and combining their outputs with the 'compute\_composite.py' script found in this repository. No single program or keyword produces a CC2/3 result directly.
+> [!IMPORTANT]
+> CC2/3 is not implemented in any quantum-chemistry software. A CC2/3 result is obtained by running three separate calculations and combining their outputs with the `compute_composite.py` script found in this repository. No single program or keyword produces a CC2/3 result directly.
 
 **Paper:** J. Bone, A. J. Orr-Ewing, B. F. E. Curchod, and D. Hollas, *CC2/3: A practical alternative to CC3 for excited electronic state calculations and benchmarking*. <!-- TODO: add journal, year and DOI once published -->
 
@@ -21,28 +21,25 @@ A CC2/3 result needs three calculations on the same geometry and the same excite
 2. CC2 in a small basis set
 3. CC3 in a small basis set
 
-The difference between CC3 and CC2 in the small basis is used to correct the large-basis CC2 result.
+The difference between CC2 with a large and small basis is used to correct the small-basis CC3 result.
 
-*Excitation energies* are combined additively:
+Excitation energies are calculated as:
 
-'''math
-E_{\text{CC2/3}} = E_{\text{CC2}}^{\text{large}} + 
-\left(E^{\text{small}}_{\text{CC3}} - 
-E^{\text{small}}_{\text{CC2}}\right)
-'''
+```math
+E_{\text{CC2/3}} = E^{\text{small}}_{\text{CC3}} + \left(E^{\text{large}}_{\text{CC2}} - E^{\text{small}}_{\text{CC2}}\right)
+```
 
-*Oscillator strengths* are combined multiplicatively:
+Oscillator strengths are calculated as:
 
-'''math
-f_{\text{CC2/3}} = f^{\text{large}}_{\text{CC2}} \times 
-\frac{f^{\text{small}}_{\text{CC3}}}{f_{\text{CC2}}^{\text{small}}}
-'''
+```math
+f_{\text{CC2/3}} = f^{\text{small}}_{\text{CC3}} \times \frac{f^{\text{large}}_{\text{CC2}}}{f_{\text{CC2}}^{\text{small}}}
+```
 
 In the valence benchmark set, the large basis is aug-cc-pVTZ and the small basis is def2-SVPD. In the wall time scalability benchmark, they are aug-cc-pVDZ and def2-SVP. The cost of a CC2/3 calculation is the sum of the wall times of its three component calculations. 
 
-'compute\_composite.py' matches the three sets of results by molecule and state label, not by row order. It stops with an error if a state is missing from any of the three files or appears more than once in one of them. 
+`compute_composite.py` matches the three sets of results by molecule and state label, not by row order. It stops with an error if a state is missing from any of the three files or appears more than once in one of them. 
 
-Everything was calculated within the EOM-CC regime implemented in eT version 2.0.0.
+Everything was calculated within the EOM-CC framework as implemented in [eT](https://etprogram.org) version 2.0.0.
 
 ---
 
