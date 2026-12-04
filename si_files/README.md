@@ -1,21 +1,21 @@
 # Supporting information for "CC2/3: A practical alternative to CC3 for excited electronic state calculations and benchmarking"
 
-This folder contains the supporting files for the manuscript "CC2/3: A practical alternative to CC3 for excited electronic state calculations and benchmarking" by Jasmine Bone, Andrew J. Orr-Ewing, Basile F. E. Curchod and Daniel Hollas.
+This folder contains the supporting files for the manuscript *CC2/3: A practical alternative to CC3 for excited electronic state calculations and benchmarking* by Jasmine Bone, Andrew J. Orr-Ewing, Basile F. E. Curchod and Daniel Hollas.
 
 It includes the molecular geometries, template input files for each type of calculation, collated excitation energies, oscillator strengths and wall times, and the Python scripts used to compute CC2/3 values and plot the figures in the main manuscript.
 
 ## The CC2/3 composite scheme
 
-CC2/3 corrects a CC2 calculation in a large basis set with the difference between CC3 and CC2 in a small basis set. For excitation energies:
+CC2/3 corrects a CC3 calculation in a small basis set with the difference between CC2 with a large and small basis set. For excitation energies:
 
-```
-E(CC2/3) = E(CC2/large) + [E(CC3/small) - E(CC2/small)]
+```math
+E_{\text{CC2/3}} = E^{\text{small}}_{\text{CC3}} + \left(E^{\text{large}}_{\text{CC2}} - E^{\text{small}}_{\text{CC2}}\right)
 ```
 
 For oscillator strengths the correction is multiplicative:
 
-```
-f(CC2/3) = f(CC2/large) × f(CC3/small) / f(CC2/small)
+```math
+f_{\text{CC2/3}} = f^{\text{small}}_{\text{CC3}} \times \frac{f^{\text{large}}_{\text{CC2}}}{f_{\text{CC2}}^{\text{small}}}
 ```
 
 In the benchmark sets, the large basis is aug-cc-pVTZ and the small basis is def2-SVPD. In the scalability study (acrolein–water clusters), the large basis is aug-cc-pVDZ and the small basis is def2-SVP. The wall time of a CC2/3 calculation is the sum of the wall times of its three component calculations.
